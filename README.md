@@ -1,17 +1,19 @@
 # Group 31
 
 ## Description
-In this repo we are building the simulations needed to evaluate the performance of two different matching policies in expert mathing systems.
+In this repo we are building the simulations needed to evaluate the performance of two different matching policies in expert matching systems.
 
 ## Installation
-This project is being built on the latest version of python (3.12.6), and a basic Python stack (numpy, scipy, matplotlib, etc...). It is always useful aswell to create a virtual environment when installing the project.
+This project is being built on the latest version of Python (3.12.6), and a basic Python stack (numpy, scipy, matplotlib, etc...). It is always useful as well to create a virtual environment when installing the project.
 
-git clone <this-repo's-url>
-cd Random vs Backpressure Algorithm
+After making a local folder to store the project, run the following commands in your terminal to clone this repository: <br>
+
+git clone <this-repo's-url>  
+cd <repository-folder>
 
 ## Usage
 To run the simulations, the commands will look like: (files tbd and such...)
-python main.py --policy random
+python main.py --policy random  
 python main.py --policy backpressure
 
 ## Authors and acknowledgment
