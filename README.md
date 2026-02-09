@@ -18,7 +18,7 @@ python main.py --policy random
 python main.py --policy backpressure
 
 ## Authors and acknowledgment
-Jose Maria do Ramos Batista <br>
+Jose Maria Ramos Gil Dias Batista <br>
 Luis Rodriguez Pacheco <br>
 Bas Beijer <br>
 Jingxuan Zhang <br>
