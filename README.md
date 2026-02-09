@@ -6,10 +6,10 @@ In this repo we are building the simulations needed to evaluate the performance 
 ## Installation
 This project is being built on the latest version of Python (3.12.6), and a basic Python stack (numpy, scipy, matplotlib, etc...). It is always useful as well to create a virtual environment when installing the project.
 
-After making a local folder to store the project, run the following commands in your terminal to clone this repository: <br>
+After making a local folder to store the project, run this command in your terminal to clone this repository: <br>
 
 git clone <this-repo's-url>  
-cd <cloned-repository-directory>
+
 
 
 ## Usage
