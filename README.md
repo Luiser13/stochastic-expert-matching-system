@@ -9,7 +9,8 @@ This project is being built on the latest version of Python (3.12.6), and a basi
 After making a local folder to store the project, run the following commands in your terminal to clone this repository: <br>
 
 git clone <this-repo's-url>  
-cd <repository-folder>
+cd <cloned-repository-directory>
+
 
 ## Usage
 To run the simulations, the commands will look like: (files tbd and such...)
