@@ -8,7 +8,7 @@ This project is being built on the latest version of Python (3.12.6), and a basi
 
 After making a local folder to store the project, run this command in your terminal to clone this repository: <br>
 
-git clone <this-repo's-url>  
+git clone [<this-repo's-url>](https://gitlab.tue.nl/2mbs40/academic-year-2025-2026/assignment-1/Group_31.git)  
 
 
 
