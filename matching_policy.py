@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import random
 
 """
 This file defines the abstract class MatchingPolicy, which is the base class 
@@ -15,15 +16,14 @@ class MatchingPolicy(ABC):
     # Matches an available expert to a task in the pool
     def match(self, available_experts, task_pool):
         expert = self.chooseExpert(available_experts)
-        task = self.chooseTask(expert, task_pool)
+        task = self.chooseTask(task_pool)
         return (expert, task)
     
     # Choose one expert unif random from available experts
     def chooseExpert(self, available_experts):
-        p = 1 / len(available_experts)
-        return available_experts.sample(weights=[p]*len(available_experts))
+        return random.choice(available_experts)
 
     @abstractmethod
     # Choose one task from the task pool, delegated to subclasses
-    def chooseTask(self, task_pool):
+    def chooseTask(self, available_experts, task_pool):
         pass
