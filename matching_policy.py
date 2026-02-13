@@ -1,3 +1,4 @@
+from simulator import Simulator
 from abc import ABC, abstractmethod
 import random
 
