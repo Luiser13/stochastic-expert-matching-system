@@ -15,6 +15,19 @@ class SystemModel:
         else:
             raise ValueError(f"Invalid expert {s} or task type {c}")
     
+    # Define the psi function, for the probabilities of failure
     # We only pass zc1 since zc2 = 1 - zc1
-    def psi(s: int, zc1: float):
-        pass
+    def psi(self, s: int, zc1: float):
+        zc2 = 1 - zc1
+        return (zc1)*(1 - self.p_success(s, 1)) + (zc2)*(1 - self.p_success(s, 2))
+    
+    def phi(self, s: int, zc1: float):
+        zc2 = 1 - zc1
+        psi_val = self.psi(self, s, zc1)
+
+        # Compute the new distribution for each z
+
+        z_c1_new = zc1(1 - self.p_success(self, s, 1)) / psi_val
+        z_c2_new = zc2(1 - self.p_success(self, s, 2)) / psi_val
+
+        return (z_c1_new, z_c2_new)
