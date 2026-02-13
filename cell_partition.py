@@ -21,9 +21,9 @@ class CellPartition():
     def cell_of(self, zc1):
         zc2 = 1 - zc1
 
-        # int() is the same as floor for pos nums
-        i = int(zc1 / self.epsilon)
-        j = int(zc2 / self.epsilon)
+        # int() is the same as floor for + nums
+        i = math.floor(zc1 / self.epsilon)
+        j = math.floor(zc2 / self.epsilon)
 
         return Cell(i,j)
 
