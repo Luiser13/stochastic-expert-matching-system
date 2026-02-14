@@ -27,5 +27,5 @@ class CellPartition():
 
         return Cell(i,j)
 
-    def all_cells(self):
+    def all_the_cells(self):
         return self.all_cells
