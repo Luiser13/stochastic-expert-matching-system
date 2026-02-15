@@ -5,8 +5,7 @@ import random
 """
 This file defines the abstract class MatchingPolicy, which is the base class 
 for all matching policies. It defines the interface for matching an available expert 
-to a task in the pool. The chooseTask method is abstract and must be implemented by 
-subclasses to define their specific task selection strategy.
+to a task in the pool.
 """
 # Simulator not implemented yet.
 class MatchingPolicy(Simulator, ABC):

@@ -21,7 +21,7 @@ class CellPartition():
     def cell_of(self, zc1):
         zc2 = 1 - zc1
 
-        # int() is the same as floor for + nums
+        # int() is the same as floor for +ive nums
         i = math.floor(zc1 / self.epsilon)
         j = math.floor(zc2 / self.epsilon)
 

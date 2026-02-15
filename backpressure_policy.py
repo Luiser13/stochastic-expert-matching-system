@@ -1,6 +1,7 @@
 from matching_policy import MatchingPolicy
 from system_model import SystemModel
 from cell_partition import CellPartition
+import random
 
 class BackpressurePolicy(MatchingPolicy):
     
@@ -27,14 +28,34 @@ class BackpressurePolicy(MatchingPolicy):
             cell = self.cell_partition.cell_of(task.mixed_type[0])
             cell_counts[(cell.i, cell.j)] += 1
 
-        # Compute the backpressure for each task
+        
         # Start the backpressure as small as possible to compute upwards
         max_backpressure = float('-inf')
         chosen_tasks = []
 
         for task in task_pool:
-            pass
-        
-        # If multiple tasks have the same backpressure, choose one at random
 
-        pass
+            # Get the cell the task is in
+            cell = self.cell_partition.cell_of(task.mixed_type[0])
+            i1, j1 = cell.i, cell.j
+            
+            # Get the cell the task will be if expert fails with system model.phi
+            new_mixed_type = self.system_model.phi(expert.type, task.mixed_type[0])
+            failure_cell = self.cell_partition.cell_of(new_mixed_type)
+            i2, j2 = failure_cell.i, failure_cell.j
+
+            # Get psi (prob of failure) for the current task
+            psi = self.system_model.psi(expert.type, task.mixed_type[0])
+
+            # Compute the backpressure for the task
+            backpressure = cell_counts(i1, j1) - psi*cell_counts(i2, j2)
+
+            # Keep track of the max backpressure
+            if backpressure > max_backpressure:
+                max_backpressure = backpressure
+                chosen_tasks = [task]
+            elif backpressure == max_backpressure:
+                chosen_tasks.append(task)
+
+        # If multiple tasks have the same backpressure, choose one at random
+        return random.choice(chosen_tasks)
