@@ -1,3 +1,5 @@
+# NOTE: This test will fail 100% since Simulator is not implemented yet
+
 import unittest
 import sys
 sys.path.append('..')
