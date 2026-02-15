@@ -1,6 +1,6 @@
 import unittest
 import sys
-sys.path.append('..') # Add this so python know where to find the tested file
+sys.path.append('..')
 
 from system_model import SystemModel
 
@@ -42,25 +42,29 @@ class TestSystemModel(unittest.TestCase):
             self.system.p_success(1, 3)
     
     def test_psi_expert1_uniform_distribution(self):
-        # For expert 1 with z=(0.5, 0.5)
+        # For expert 1 with z=(0.5, 0.5):
+        # psi = 0.5 * (1 - 0.95) + 0.5 * (1 - 0.5) = 0.275
         result = self.system.psi(1, 0.5)
         expected = 0.275
         self.assertAlmostEqual(result, expected, places=10)
     
     def test_psi_expert2_uniform_distribution(self):
-        # For expert 2 with z=(0.5, 0.5)
+        # For expert 2 with z=(0.5, 0.5):
+        # psi = 0.5 * (1 - 0.95) + 0.5 * (1 - 0.1) = 0.475
         result = self.system.psi(2, 0.5)
         expected = 0.475
         self.assertAlmostEqual(result, expected, places=10)
     
     def test_psi_extreme_type1(self):
-        # When z_c1 = 1.0 (definitely type 1)
+        # When z_c1 = 1.0 (definitely type 1):
+        # psi = 1.0 * (1 - 0.95) + 0.0 * (1 - 0.5) = 0.05
         result = self.system.psi(1, 1.0)
         expected = 0.05
         self.assertAlmostEqual(result, expected, places=10)
     
     def test_psi_extreme_type2(self):
-        # When z_c1 = 0.0 (definitely type 2)
+        # When z_c1 = 0.0 (definitely type 2):
+        # psi = 0.0 * (1 - 0.95) + 1.0 * (1 - 0.5) = 0.5
         result = self.system.psi(1, 0.0)
         expected = 0.5
         self.assertAlmostEqual(result, expected, places=10)
