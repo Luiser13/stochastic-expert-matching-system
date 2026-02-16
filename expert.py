@@ -1,24 +1,27 @@
 class Expert:
 
-    def __init__(self, expert_id):
+    def __init__(self, expert_id, expert_type):
         self.expert_id = expert_id
-        self.isBusy = False
+        self.type = expert_type
+        # Check that the expert type is either 1 or 2
+        if expert_type not in [1, 2]:
+            raise ValueError("expert_id must be 1 or 2")
+        self.is_busy = False
         self.current_task = None
     
     # Simple helper to check bust state
     def isBusy(self):
-        return self.isBusy
+        return self.is_busy
     
     # Start the task and therefore set the expert to busy aswell
     def startTask(self, task):
-        self.isBusy = True
+        self.is_busy = True
         self.current_task = task
-        pass
 
     # Complete the task and set the expert to not busy anymore
     # Return the completed task for info
-    def completeTask(self, task):
-        self.isBusy = False
+    def completeTask(self):
+        self.is_busy = False
         completed_task = self.current_task
         self.current_task = None
         return completed_task
