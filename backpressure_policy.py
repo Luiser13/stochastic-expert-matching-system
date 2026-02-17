@@ -20,7 +20,7 @@ class BackpressurePolicy(MatchingPolicy):
         cell_counts = {}
 
         # Loop over all cells and init the count to 0
-        for cell in self.cell_partition.all_the_cells:
+        for cell in self.cell_partition.all_cells:
             cell_counts[(cell.i, cell.j)] = 0
 
         # Count hte number of tasks in each cell
@@ -41,7 +41,7 @@ class BackpressurePolicy(MatchingPolicy):
             
             # Get the cell the task will be if expert fails with system model.phi
             new_mixed_type = self.system_model.phi(expert.type, task.mixed_type[0])
-            failure_cell = self.cell_partition.cell_of(new_mixed_type)
+            failure_cell = self.cell_partition.cell_of(new_mixed_type[0])
             i2, j2 = failure_cell.i, failure_cell.j
 
             # Get psi (prob of failure) for the current task
