@@ -1,0 +1,31 @@
+from cell import Cell
+import math
+
+# Comment goes heree
+class CellPartition():
+    def __init__(self, epsilon):
+        self.epsilon = epsilon
+
+        # Compute the amount of cells in each dimension
+        # Upper bound
+        max_index = math.ceil(1/epsilon)
+
+        # Define the list to store the cells
+        self.all_cells = []
+        # Generate the cells
+        for i in range(max_index):
+            for j in range(max_index):
+                cell = Cell(i,j)
+                self.all_cells.append(cell)
+
+    def cell_of(self, zc1):
+        zc2 = 1 - zc1
+
+        # int() is the same as floor for +ive nums
+        i = math.floor(zc1 / self.epsilon)
+        j = math.floor(zc2 / self.epsilon)
+
+        return Cell(i,j)
+
+    def all_the_cells(self):
+        return self.all_cells
