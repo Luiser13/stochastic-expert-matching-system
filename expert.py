@@ -3,7 +3,7 @@ class Expert:
     # Having separate exoert type and id is a bit redundant for only 2 experts
     # I keep it like that in case we want to change the number of experts in the extra experiment
 
-    def __init__(self, expert_id, expert_type):
+    def __init__(self, expert_id: int , expert_type: int):
         self.expert_id = expert_id
         self.type = expert_type
         # Check that the expert type is either 1 or 2

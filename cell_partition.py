@@ -3,7 +3,7 @@ import math
 
 # Comment goes heree
 class CellPartition():
-    def __init__(self, epsilon):
+    def __init__(self, epsilon: float):
         self.epsilon = epsilon
 
         # Compute the amount of cells in each dimension
