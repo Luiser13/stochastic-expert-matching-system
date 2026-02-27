@@ -1,7 +1,7 @@
 from system_model import SystemModel
 
 class Task:
-    def __init__(self, true_type, arrival_time):
+    def __init__(self, true_type: int, arrival_time: float):
         self.true_type = true_type
         self.arrival_time = arrival_time
         self.mixed_type = (0.5,0.5) # Initial belief is 50/50
