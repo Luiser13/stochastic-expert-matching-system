@@ -16,8 +16,9 @@ class ExperimentConfig:
         self.a = a
     
     def __repr__(self):
-
         # This defines how the object is printed
-        return f"Config(λ={self.lambda_val}, δ={self.delta}, policy={self.policy_type})"
+        return (f"ExperimentConfig(λ={self.lambda_val}, δ={self.delta}, "
+                f"policy={self.policy_type}, warmup={self.warmup_period}, "
+                f"length={self.sim_length})")
     
     
