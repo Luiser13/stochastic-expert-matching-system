@@ -18,6 +18,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from experiment_config import ExperimentConfig
 from simulator import run_simulation
+import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 if __name__ == '__main__':
 
