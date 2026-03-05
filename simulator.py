@@ -1,6 +1,6 @@
 import numpy as np
 from task import Task
-from Event import Event
+from event import Event
 from fes import FES
 from expert import Expert
 from expert_pool import ExpertPool
@@ -64,7 +64,7 @@ def run_simulation(params, rng):
             if success:
                 task.departure_time = t
                 if task.arrival_time >= params.warmup_period:
-                    sojourn_times.append(task.sojourn_time())
+                    sojourn_times.append((t, task.sojourn_time()))
             else:
                 task.update_belief(expert.type, system_model)
                 task_pool.append(task)

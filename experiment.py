@@ -12,9 +12,10 @@ class Experiment:
     
     def run_single_replication(self, rep_id) -> float:
         rng = np.random.default_rng(rep_id)
-        sojourn_times = run_simulation(self.config, rng)
-        if not sojourn_times:
+        results = run_simulation(self.config, rng)
+        if not results:
             return float('nan')
+        sojourn_times = [s for _, s in results]
         return statistics.mean(sojourn_times)
     
     def run_replications(self, n_replications, n_processes=None):
