@@ -3,7 +3,7 @@ import math
 
 # Comment goes heree
 class CellPartition():
-    def __init__(self, epsilon):
+    def __init__(self, epsilon: float):
         self.epsilon = epsilon
 
         # Compute the amount of cells in each dimension
@@ -21,9 +21,11 @@ class CellPartition():
     def cell_of(self, zc1):
         zc2 = 1 - zc1
 
+        max_index = math.ceil(1/self.epsilon)
+
         # int() is the same as floor for +ive nums
-        i = math.floor(zc1 / self.epsilon)
-        j = math.floor(zc2 / self.epsilon)
+        i = min(math.floor(zc1 / self.epsilon), max_index - 1)
+        j = min(math.floor(zc2 / self.epsilon), max_index - 1)
 
         return Cell(i,j)
 

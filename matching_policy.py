@@ -1,4 +1,3 @@
-from simulator import Simulator
 from abc import ABC, abstractmethod
 import random
 
@@ -8,7 +7,7 @@ for all matching policies. It defines the interface for matching an available ex
 to a task in the pool.
 """
 # Simulator not implemented yet.
-class MatchingPolicy(Simulator, ABC):
+class MatchingPolicy(ABC):
 
     def __init__(self):
         super().__init__()
