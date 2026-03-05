@@ -8,9 +8,9 @@ class Task:
         self.departure_time = None
 
     # z' = phi(z)
-    def update_belief(self, expert_id, system_model):
+    def update_belief(self, expert_type, system_model):
         # Update using phi on expert id and zc1
-        new_mixed_type = system_model.phi(expert_id, self.mixed_type[0])
+        new_mixed_type = system_model.phi(expert_type, self.mixed_type[0])
         self.mixed_type = new_mixed_type
 
     def sojourn_time(self):

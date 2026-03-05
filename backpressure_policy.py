@@ -53,7 +53,8 @@ class BackpressurePolicy(MatchingPolicy):
             psi = self.system_model.psi(expert.type, task.mixed_type[0])
 
             # Compute the backpressure for the task
-            backpressure = cell_counts[(i1, j1)] - psi*cell_counts[(i2, j2)]
+            # If the failure cell is not in the dictionary, we use get with default 0 to avoid key error
+            backpressure = cell_counts[(i1, j1)] - psi*cell_counts.get((i2, j2), 0)
 
             # Keep track of the max backpressure
             if backpressure > max_backpressure:
