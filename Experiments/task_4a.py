@@ -35,7 +35,7 @@ if __name__ == '__main__':
         sim_length=50000
     )
 
-    n_reps = 10 # Did 5 for testing but running 10 for final results
+    n_reps = 40 # Try 1: 10, 2: 25
     all_sojourns = []
     all_times = []
 
@@ -56,7 +56,7 @@ if __name__ == '__main__':
     welch_avg = truncated.mean(axis=0)
 
     # Make moving average smoother so convergence is easier to see
-    window = 500
+    window = 2000 # Try 1: 500, 2: 2000
     smoothed = np.convolve(welch_avg, np.ones(window)/window, mode='valid') 
     smoothed_times = avg_times[window-1:] # Align times with smoothed series
 
@@ -71,7 +71,7 @@ if __name__ == '__main__':
     # Find warmup index (first index where smoothed stays in band)
     warmup_index = 0
     for i in range(len(smoothed)):
-        if np.all((smoothed[i:] >= band_low) & (smoothed[i:] <= band_high)):
+        if band_low <= smoothed[i] <= band_high:
             warmup_index = i
             break
 
@@ -107,7 +107,7 @@ if __name__ == '__main__':
     print("\nRunning Simulation Length Convergence Analysis")
     checkpoints = [2000, 5000, 10000, 20000, 30000, 50000]
 
-    config.warmup_period = recommended_warmup # From above
+    config.warmup_period = 1000
     average_means = []
     std_means = []
 
