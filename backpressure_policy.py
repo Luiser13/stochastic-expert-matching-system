@@ -53,7 +53,7 @@ class BackpressurePolicy(MatchingPolicy):
             psi = self.system_model.psi(expert.type, task.mixed_type[0])
 
             # Compute the backpressure for the task
-            backpressure = cell_counts(i1, j1) - psi*cell_counts(i2, j2)
+            backpressure = cell_counts[(i1, j1)] - psi*cell_counts[(i2, j2)]
 
             # Keep track of the max backpressure
             if backpressure > max_backpressure:

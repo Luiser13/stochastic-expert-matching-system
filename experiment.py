@@ -6,8 +6,8 @@ from multiprocessing import Pool, cpu_count
 
 class Experiment:
     def __init__(self, config: ExperimentConfig):
-        self.cofig = config
-        self.replicastion_means = []
+        self.config = config
+        self.replication_means = []
     
     def _run_single_replication(self, rep_id) -> float:
         # Stub for now, returns dummy data
@@ -22,6 +22,8 @@ class Experiment:
         
         with Pool(processes=n_processes) as pool:
             new_means = pool.map(self._run_single_replication, range(n_replications))
+
+        self.replication_means.extend(new_means)
 
     def run_adaptive(self, min_reps=30, max_reps=200, target_sig_figs=3, n_processes=None):
         # Adaptive mode - keep going until precision achieved
@@ -75,5 +77,5 @@ class Experiment:
         
         relative_error = ci_half_width / abs(mean)
 
-        threshold = 0.005  # For 3 significant figures, relative error should be < 0.5%
+        threshold = 0.005 if target_sig_figs >= 3 else 0.05  # For 3 significant figures, relative error should be < 0.5%
         return relative_error < threshold
