@@ -16,7 +16,7 @@ Outputs:
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-
+import time
 from experiment_config import ExperimentConfig
 from experiment import Experiment
 
@@ -28,7 +28,9 @@ if __name__ == '__main__':
     sim_length = 50000
     results = {}
 
-    print("Running Random policy experiments...\n")
+    print("Running task 4b\n")
+
+    start = time.time()
 
     for lam in lambdas:
         for delta in deltas:
@@ -44,6 +46,10 @@ if __name__ == '__main__':
             mean, ci, n = exp.get_confidence_interval()
             results[(lam, delta)] = (mean, ci, n)
             print(f"  λ={lam}, δ={delta}: {mean:.2f} ± {ci:.2f} ({n} reps)")
+
+    elapsed = time.time() - start
+    minutes = int(elapsed // 60)
+    seconds = int(elapsed % 60)
 
     # Print table
     print("\n\nRandom Policy — Mean Sojourn Time ± 95% CI\n")
@@ -61,3 +67,5 @@ if __name__ == '__main__':
             mean, ci, n = results[(lam, delta)]
             row += f"{mean:>8.2f} ± {ci:<6.2f}"
         print(row)
+
+    print(f"\nTotal time: {minutes}m {seconds}s")

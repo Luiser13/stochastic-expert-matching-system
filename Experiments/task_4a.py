@@ -79,6 +79,8 @@ if __name__ == '__main__':
     warmup_time = avg_times[warmup_task_index]
     recommended_warmup = int(np.ceil(warmup_time / 100) * 100)
 
+    print("Running task 4a\n")
+    
     print(f"\nWelch's Method Results:")
     print(f"Estimated steady-state mean: {steady_state_mean:.4f}")
     print(f"Tasks per rep (minimum): {min_len}")
