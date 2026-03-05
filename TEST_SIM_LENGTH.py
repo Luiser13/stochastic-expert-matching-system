@@ -12,7 +12,7 @@ if __name__ == '__main__':
     )
 
     n_reps = 5
-    checkpoints = [2000, 5000, 10000, 20000, 30000, 50000]
+    checkpoints = [2000, 5000, 10000, 20000, 30000, 50000, 75000, 100000]
 
     for T in checkpoints:
         means = []
