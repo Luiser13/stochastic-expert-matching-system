@@ -54,7 +54,7 @@ if __name__ == '__main__':
     warmup_task_index = warmup_index + window - 1
     warmup_time = avg_times[warmup_task_index]
 
-    print(f"\n=== Welch's Method Results ===")
+    print(f"\n Welch's Method")
     print(f"Tasks per rep (min): {min_len}")
     print(f"Smoothing window: {window}")
     print(f"Steady-state mean: {steady_state_mean:.4f}")
