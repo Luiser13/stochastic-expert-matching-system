@@ -25,7 +25,7 @@ class Experiment:
         rep_ids = range(start_id, start_id + n_replications)
         
         with Pool(processes=n_processes) as pool:
-            new_means = pool.map(self._run_single_replication, rep_ids)
+            new_means = pool.map(self.run_single_replication, rep_ids)
 
         # Filter out failed replications
         valid_means = [m for m in new_means if not np.isnan(m)]
