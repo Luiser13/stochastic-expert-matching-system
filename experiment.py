@@ -1,6 +1,7 @@
 from experiment_config import ExperimentConfig
+from simulator import run_simulation
+import numpy as np
 import statistics
-import random
 from scipy import stats
 from multiprocessing import Pool, cpu_count
 
@@ -9,21 +10,27 @@ class Experiment:
         self.config = config
         self.replication_means = []
     
-    def _run_single_replication(self, rep_id) -> float:
-        # Stub for now, returns dummy data
-        # For now, return dummy data for testing
-        # Simulate sojourn times around 10-50 with some variance
-        random.seed(rep_id)
-        return random.uniform(10.0, 50.0)
+    def run_single_replication(self, rep_id) -> float:
+        rng = np.random.default_rng(rep_id)
+        results = run_simulation(self.config, rng)
+        if not results:
+            return float('nan')
+        sojourn_times = [s for _, s in results]
+        return statistics.mean(sojourn_times)
     
     def run_replications(self, n_replications, n_processes=None):
         if n_processes is None:
             n_processes = cpu_count()
         
+        start_id = len(self.replication_means)
+        rep_ids = range(start_id, start_id + n_replications)
+        
         with Pool(processes=n_processes) as pool:
-            new_means = pool.map(self._run_single_replication, range(n_replications))
+            new_means = pool.map(self.run_single_replication, rep_ids)
 
-        self.replication_means.extend(new_means)
+        # Filter out failed replications
+        valid_means = [m for m in new_means if not np.isnan(m)]
+        self.replication_means.extend(valid_means)
 
     def run_adaptive(self, min_reps=30, max_reps=200, target_sig_figs=3, n_processes=None):
         # Adaptive mode - keep going until precision achieved

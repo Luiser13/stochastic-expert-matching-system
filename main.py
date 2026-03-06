@@ -1,5 +1,5 @@
 import numpy as np
-from Event import Event
+from event import Event
 from fes import FES
 
 T = 10

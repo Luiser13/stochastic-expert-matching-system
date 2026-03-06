@@ -24,6 +24,7 @@ class CellPartition():
         max_index = math.ceil(1/self.epsilon)
 
         # int() is the same as floor for +ive nums
+        # We make sure to avoid roundiung to 1 and therefore reaching index 40, so cap at max_index - 1
         i = min(math.floor(zc1 / self.epsilon), max_index - 1)
         j = min(math.floor(zc2 / self.epsilon), max_index - 1)
 

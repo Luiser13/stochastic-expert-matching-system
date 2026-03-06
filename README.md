@@ -1,27 +1,64 @@
-# Group 31
+# Group 31 - Adaptive Matching for Expert Systems
 
 ## Description
-In this repo we are building the simulations needed to evaluate the performance of two different matching policies in expert matching systems.
+Discrete-event simulation of an expert matching system with uncertain task types, based on the paper *"Adaptive Matching for Expert Systems with Uncertain Task Types"* by Shah, Gulikers, Massoulié, and Vojnović (2018).
+
+The system simulates two experts processing tasks of two unknown types, comparing the performance of a Random matching algorithm against a Backpressure matching algorithm. Performance is measured by mean sojourn time (time a task spends in the system).
 
 ## Installation
-This project is being built on the latest version of Python (3.12.6), and a basic Python stack (numpy, scipy, matplotlib, etc...). It is always useful as well to create a virtual environment when installing the project.
+This project is built on Python 3.12.6. Install dependencies with:
+```
+pip install numpy scipy matplotlib
+```
 
-After making a local folder to store the project, run this command in your terminal to clone this repository: <br>
+Clone the repository:
+```
+git clone https://gitlab.tue.nl/2mbs40/academic-year-2025-2026/assignment-1/Group_31.git
+```
 
-git clone [<this-repo's-url>](https://gitlab.tue.nl/2mbs40/academic-year-2025-2026/assignment-1/Group_31.git)  
+## Project Structure
 
+| File / Folder | Description |
+|---|---|
+| `simulator.py` | Core discrete-event simulation engine |
+| `experiment.py` | Replication management and confidence intervals |
+| `experiment_config.py` | Parameter configuration |
+| `system_model.py` | Success probabilities, ψ and φ functions |
+| `task.py` | Task entity with belief tracking |
+| `expert.py` | Expert entity |
+| `expert_pool.py` | Expert pool management |
+| `matching_policy.py` | Abstract matching policy |
+| `random_policy.py` | Random task selection |
+| `backpressure_policy.py` | Backpressure task selection |
+| `cell.py` | Grid cell container |
+| `cell_partition.py` | ε-grid partition for backpressure |
+| `event.py` | Event types (arrival / completion) |
+| `fes.py` | Future Event Set (min-heap) |
+| `system_monitor.py` | Sojourn time statistics |
+| `Experiments/` | Experiment scripts for tasks 4a–4e |
+| `Tests/` | Unit tests |
+| `Dev Testing/` | Development and integration test scripts |
 
+See [class_diagram.mmd](class_diagram.mmd) for the full class diagram.
 
 ## Usage
-To run the simulations, the commands will look like: (files tbd and such...)
-python main.py --policy random  
-python main.py --policy backpressure
+Run all experiments sequentially:
+```
+python Experiments/run_all.py
+```
 
-## Authors and acknowledgment
-Jose Maria Ramos Gil Dias Batista <br>
-Luis Rodriguez Pacheco <br>
-Bas Beijer <br>
-Jingxuan Zhang <br>
+Run individual experiments:
+```
+python Experiments/task_4a.py
+python Experiments/task_4b.py
+python Experiments/task_4c.py
+python Experiments/task_4e.py
+```
 
-## Project status
-This repository is maintained by the authors listed above from 04/02/2026 - 09/03/2026
+## Authors
+Jose Maria Ramos Gil Dias Batista  
+Luis Rodriguez Pacheco  
+Jingxuan Zhang
+
+## Project Status
+This repository is maintained by the authors listed above from 04/02/2026 – 09/03/2026
