@@ -44,6 +44,36 @@ The paper also evaluates the model through simulations and empirical analysis us
 \section*{The Model}
 
 \subsection*{System Description}
+We consider an expert system with two task types $c_1$, $c_2$, and two expert types $s_1$, $s_2$. Tasks arrive according to a Poisson process with rate $\lambda$ and are added to a common task pool.Each task is either type $c_1$ or $c_2$ with probability $\frac{1}{2}$. the true task type is not observed by the system. Instead, each task is associated with a belief about it's type (mix-type): $z = (z_{c_1}, z_{c_2})$, where $z_{c_i}$ represents the probability that a task is of type $c_i$. \\
+Each expert can process only one task at a time, and the time required for an expert to process a task follows an exponential distribution with rate 1. After processing, if the expert successes on completing the task, the task leaves the system. If the expert fails, the task returns to the task pool.\\
+The success probabilities is based on two parameters a and $\delta$, where $0 < a < 1$ and $\delta$ is a small positive value. The success probabilities are as follows: \\
+\begin{table}[h]
+\centering
+\begin{tabular}{c|cc}
+ success & expert type $s_1$ & expert type $s_2$ \\ \hline
+task type $c_1$ & $1-\frac{\delta}{2}$ & a \\
+task type $c_2$ & $1-\frac{\delta}{2}$ & $\delta$
+\end{tabular}
+\caption{success probability}
+\end{table}
+
+When a task arrives, the system has no knowledge about it's type, so mix-type is initiated as  $z = (0.5, 0.5)$
+
+When an expert $s_i$ attempts a task with current mixed-type
+$z=(z_{c_1},z_{c_2})$,
+the probability that the expert $s_i$ fails is
+$$
+\psi_{s_i}(z)=z_{c_1}(1-p_{s_i,c_1})+z_{c_2}(1-p_{s_i,c_2}).
+$$, where $p_{s_i,c_j}$ denotes the success probability of expert $s_i$ on task type $c_j$, which can be found in the table above. 
+If failure occurs, the mixed-type is updated via Bayes' rule to
+$$
+\phi_{s_i(z)}=\left(
+\frac{z_{c_1}(1-p_{s_i,c_1})}{\psi_{s_i}(z)},
+\frac{z_{c_2}(1-p_{s_i,c_2})}{\psi_{s_i}(z)}
+\right).
+$$
+This update increases the probability of task types that are more likely to cause failure for the chosen expert. As tasks experience more failures, the system becomes more confident about their true type.
+
 \subsection*{Matching Algorithms}
 
 \section*{Simulation Design}
