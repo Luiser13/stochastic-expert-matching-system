@@ -1,5 +1,3 @@
-# NOTE: This test will fail 100% since Simulator is not implemented yet
-
 import unittest
 import sys
 sys.path.append('..')
@@ -86,17 +84,25 @@ class TestBackpressurePolicy(unittest.TestCase):
     def test_handles_tasks_with_varied_beliefs(self):
         task1 = Task(true_type=1, arrival_time=0.0)
         task1.mixed_type = (0.9, 0.1)
-        
+
         task2 = Task(true_type=2, arrival_time=1.0)
         task2.mixed_type = (0.1, 0.9)
-        
+
         task3 = Task(true_type=1, arrival_time=2.0)
         task3.mixed_type = (0.5, 0.5)
-        
+
         task_pool = [task1, task2, task3]
-        
+
         chosen = self.policy.chooseTask(self.expert1, task_pool)
         self.assertIn(chosen, task_pool)
+
+    def test_match_returns_expert_and_task(self):
+        # match() should return a (expert, task) pair, both from their respective pools
+        tasks = [Task(true_type=1, arrival_time=0.0)]
+        available_experts = [self.expert1]
+        expert, task = self.policy.match(available_experts, tasks)
+        self.assertIn(expert, available_experts)
+        self.assertIn(task, tasks)
 
 
 if __name__ == '__main__':
