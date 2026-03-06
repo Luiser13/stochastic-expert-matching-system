@@ -1,4 +1,4 @@
-# Group 31 — Adaptive Matching for Expert Systems
+# Group 31 - Adaptive Matching for Expert Systems
 
 ## Description
 Discrete-event simulation of an expert matching system with uncertain task types, based on the paper *"Adaptive Matching for Expert Systems with Uncertain Task Types"* by Shah, Gulikers, Massoulié, and Vojnović (2018).
