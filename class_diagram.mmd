@@ -1,3 +1,5 @@
+## Class Diagram
+```mermaid
 classDiagram
     direction TB
 
@@ -10,11 +12,9 @@ classDiagram
         +float epsilon
         +float a
         +list expert_configuration
-        +MatchingPolicy algorithm
     }
 
     class Experiment {
-        +ExperimentConfig config
         +list replication_means
         +run_single_replication(rep_id) float
         +run_replications(n_replications, n_processes)
@@ -51,7 +51,6 @@ classDiagram
     }
 
     class ExpertPool {
-        +list experts
         +addExpert(expert)
         +idleExperts() list
         +getExpert(expert_id) Expert
@@ -63,19 +62,16 @@ classDiagram
         +int COMPLETION$
         +float time
         +int eventType
-        +Task task
-        +Expert server
     }
 
     class FES {
-        +list events
         +add(event)
         +next() Event
         +isEmpty() bool
     }
 
     class MatchingPolicy {
-        <>
+        <<abstract>>
         +match(available_experts, task_pool) tuple
         +chooseExpert(available_experts) Expert
         +chooseTask(expert, task_pool)* Task
@@ -86,14 +82,11 @@ classDiagram
     }
 
     class BackpressurePolicy {
-        +SystemModel system_model
-        +CellPartition cell_partition
         +chooseTask(expert, task_pool) Task
     }
 
     class CellPartition {
         +float epsilon
-        +list all_cells
         +cell_of(zc1) Cell
         +all_the_cells() list
     }
@@ -111,12 +104,19 @@ classDiagram
         +get_all_sojourn_times() list
     }
 
-    Experiment --> ExperimentConfig : uses
-    ExperimentConfig --> MatchingPolicy : builds
-    MatchingPolicy  SystemModel : uses
-    BackpressurePolicy --> CellPartition : uses
-    CellPartition --> Cell : creates
-    ExpertPool --> Expert : contains
-    FES --> Event : contains
-    Event --> Task : references
-    Event --> Expert : references
+    MatchingPolicy <|-- RandomPolicy
+    MatchingPolicy <|-- BackpressurePolicy
+
+    ExpertPool *-- "2" Expert : owns
+    FES *-- "*" Event : owns
+    CellPartition *-- "*" Cell : owns
+
+    Experiment o-- "1" ExperimentConfig : configured by
+    ExperimentConfig o-- "1" MatchingPolicy : uses
+    BackpressurePolicy o-- "1" SystemModel : uses
+    BackpressurePolicy o-- "1" CellPartition : uses
+
+    Event --> "0..1" Task : references
+    Event --> "0..1" Expert : references
+    Expert --> "0..1" Task : working on
+```
