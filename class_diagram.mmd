@@ -75,7 +75,7 @@ classDiagram
     }
 
     class MatchingPolicy {
-        <<abstract>>
+        <>
         +match(available_experts, task_pool) tuple
         +chooseExpert(available_experts) Expert
         +chooseTask(expert, task_pool)* Task
@@ -113,9 +113,7 @@ classDiagram
 
     Experiment --> ExperimentConfig : uses
     ExperimentConfig --> MatchingPolicy : builds
-    MatchingPolicy <|-- RandomPolicy
-    MatchingPolicy <|-- BackpressurePolicy
-    BackpressurePolicy --> SystemModel : uses
+    MatchingPolicy  SystemModel : uses
     BackpressurePolicy --> CellPartition : uses
     CellPartition --> Cell : creates
     ExpertPool --> Expert : contains
