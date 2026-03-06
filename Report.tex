@@ -35,6 +35,12 @@ We sim a matching system for 2 exps and processes of unknown type wrt system and
 
 \section*{Literature Overview}
 
+Expert systems frequently operate in environments where information is incomplete or uncertain. According to Harrison\cite{Harrison}, various reasoning frameworks have been developed to address this challenge, including probabilistic reasoning, Bayesian inference, fuzzy logic, and other uncertainty-management techniques. In particular, Bayesian probability theory provides a mathematical framework for updating beliefs based on new evidence, allowing intelligent systems to reason under uncertain or incomplete information. \cite{Ogheneovo}\\
+This assignment is based on the work of Shah et al \cite{Shah}, which proposes algorithms to efficiently allocate tasks under uncertainty. The paper proposes a model of a task–expert system in which tasks of unknown type arrive dynamically and experts attempt to solve them. The system does not know the true type of a task, and instead maintains a posterior belief, referred to as mixed-type that is updated using Bayesian inference after each failed attempt. \\
+The authors show that simple task assignment strategies such as random or greedy matching, may perform poorly in such environments due to system-level externalities. Assigning an expert to an unsuitable task temporarily removes that expert from handling tasks that match their expertise, so simple matching algorithms that always assign experts to the most promising tasks can potentially reduce overall system efficiency. \\
+To address this issue, Shah et al. introduce a backpressure-based matching policy, inspired by techniques used in wireless networking and queueing theory. The backpressure algorithm assigns tasks to experts based on a measure of congestion in different task queues and the expected effect of an assignment on future system states. The authors prove that the backpressure policy is throughput-optimal, meaning it can stabilize the system for any task arrival rate that is theoretically manageable. \\
+The paper also evaluates the model through simulations and empirical analysis using data from Math.StackExchange Q\&A platform. The results demonstrate that the backpressure algorithm significantly outperforms greedy and random algorithm in terms of throughput and system stability, which supports the findings of the study. 
+
 \section*{The Model}
 
 \subsection*{System Description}
@@ -82,6 +88,20 @@ This is the 4e extra experiment
 
 \section*{Conclusion}
 \begin{thebibliography}{9}
+\bibitem{Harrison}
+P. R. Harrison and J. G. Kovalchik,
+``Expert Systems and Uncertainty,''
+in \textit{The Handbook of Applied Expert Systems},
+J. Liebowitz, Ed.,
+CRC Press, 1997.
+
+\bibitem{Ogheneovo}
+Ogheneovo, Edward E., and Promise A. Nlerum. "Managing Uncertainty in Artificial Intelligence and Expert Systems Using Bayesian Theory and Probabilistic Reasoning." American Journal of Engineering Research (AJER) 9.3 (2020): 53-59.
+
+\bibitem{Shah}
+Shah, Virag, et al. "Adaptive matching for expert systems with uncertain task types." Operations Research 68.5 (2020): 1403-1424.
+
+
 \end{thebibliography}
 
 \appendix
