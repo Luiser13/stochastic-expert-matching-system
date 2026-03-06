@@ -28,7 +28,7 @@ if __name__ == '__main__':
     sim_length = 50000
     results = {}
 
-    print("Running task 4b\n")
+    print("Running task 4b...\n")
 
     start = time.time()
 
@@ -52,12 +52,12 @@ if __name__ == '__main__':
     seconds = int(elapsed % 60)
 
     # Print table
-    print("\n\nRandom Policy — Mean Sojourn Time ± 95% CI\n")
+    print("\n\nRandom Policy - Mean Sojourn Time ± 95% CI\n")
     
     # Header
     header = f"{'':>8}"
     for d in deltas:
-        header += f"{'δ=' + str(d):>18}"
+        header += f"{'δ=' + str(d):>8}"
     print(header)
     print("=" * (8 + 18 * len(deltas)))
 

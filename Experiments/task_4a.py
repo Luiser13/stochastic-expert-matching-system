@@ -17,9 +17,10 @@ Outputs:
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-
-import numpy as np
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import numpy as np
 from experiment_config import ExperimentConfig
 from simulator import run_simulation
 
@@ -35,7 +36,7 @@ if __name__ == '__main__':
         sim_length=50000
     )
 
-    n_reps = 40 # Try 1: 10, 2: 25
+    n_reps = 25 # Try 1: 10, 2: 25
     all_sojourns = []
     all_times = []
 
@@ -80,7 +81,7 @@ if __name__ == '__main__':
     recommended_warmup = int(np.ceil(warmup_time / 100) * 100)
 
     print("Running task 4a\n")
-    
+
     print(f"\nWelch's Method Results:")
     print(f"Estimated steady-state mean: {steady_state_mean:.4f}")
     print(f"Tasks per rep (minimum): {min_len}")
@@ -103,7 +104,6 @@ if __name__ == '__main__':
     plt.legend()
     plt.tight_layout()
     plt.savefig('experiments/welch_plot.png', dpi=150)
-    plt.show()
 
     # Simulation length convergence analysis
     print("\nRunning Simulation Length Convergence Analysis")
@@ -134,7 +134,6 @@ if __name__ == '__main__':
     plt.title('Simulation Length Convergence (λ=0.85, δ=0.1)')
     plt.tight_layout()
     plt.savefig('experiments/sim_length_convergence.png', dpi=150)
-    plt.show()
 
     print("Chosen parameters: \n")
     print(f"  Warmup period: {recommended_warmup}")
