@@ -39,7 +39,128 @@ git clone https://gitlab.tue.nl/2mbs40/academic-year-2025-2026/assignment-1/Grou
 | `Tests/` | Unit tests |
 | `Dev Testing/` | Development and integration test scripts |
 
-See [class_diagram.mmd](class_diagram.mmd) for the full class diagram.
+## Class Diagram
+```mermaid
+classDiagram
+    direction TB
+
+    class ExperimentConfig {
+        +float lambda_val
+        +float delta
+        +str policy_type
+        +float warmup_period
+        +float sim_length
+        +float epsilon
+        +float a
+        +list expert_configuration
+    }
+
+    class Experiment {
+        +list replication_means
+        +run_single_replication(rep_id) float
+        +run_replications(n_replications, n_processes)
+        +run_adaptive(min_reps, max_reps, target_sig_figs)
+        +get_confidence_interval(confidence) tuple
+        +has_sufficient_precision(target_sig_figs) bool
+    }
+
+    class SystemModel {
+        +float a
+        +float delta
+        +p_success(s, c) float
+        +psi(s, zc1) float
+        +phi(s, zc1) tuple
+    }
+
+    class Task {
+        +int true_type
+        +float arrival_time
+        +tuple mixed_type
+        +float departure_time
+        +update_belief(expert_type, system_model)
+        +sojourn_time() float
+    }
+
+    class Expert {
+        +int expert_id
+        +int type
+        +bool is_busy
+        +Task current_task
+        +isBusy() bool
+        +startTask(task)
+        +completeTask() Task
+    }
+
+    class ExpertPool {
+        +addExpert(expert)
+        +idleExperts() list
+        +getExpert(expert_id) Expert
+        +getAllExperts() list
+    }
+
+    class Event {
+        +int ARRIVAL$
+        +int COMPLETION$
+        +float time
+        +int eventType
+    }
+
+    class FES {
+        +add(event)
+        +next() Event
+        +isEmpty() bool
+    }
+
+    class MatchingPolicy {
+        <<abstract>>
+        +match(available_experts, task_pool) tuple
+        +chooseExpert(available_experts) Expert
+        +chooseTask(expert, task_pool)* Task
+    }
+
+    class RandomPolicy {
+        +chooseTask(expert, task_pool) Task
+    }
+
+    class BackpressurePolicy {
+        +chooseTask(expert, task_pool) Task
+    }
+
+    class CellPartition {
+        +float epsilon
+        +cell_of(zc1) Cell
+        +all_the_cells() list
+    }
+
+    class Cell {
+        +int i
+        +int j
+    }
+
+    class SystemMonitor {
+        +float warmup_period
+        +list sojourn_times
+        +record_task_departure(task, current_time)
+        +get_mean_sojourn_time() float
+        +get_all_sojourn_times() list
+    }
+
+    MatchingPolicy <|-- RandomPolicy
+    MatchingPolicy <|-- BackpressurePolicy
+
+    ExpertPool *-- "2" Expert : owns
+    FES *-- "*" Event : owns
+    CellPartition *-- "*" Cell : owns
+
+    Experiment o-- "1" ExperimentConfig : configured by
+    ExperimentConfig o-- "1" MatchingPolicy : uses
+    BackpressurePolicy o-- "1" SystemModel : uses
+    BackpressurePolicy o-- "1" CellPartition : uses
+
+    Event --> "0..1" Task : references
+    Event --> "0..1" Expert : references
+    Expert --> "0..1" Task : working on
+```
 
 ## Usage
 Run all experiments sequentially:
