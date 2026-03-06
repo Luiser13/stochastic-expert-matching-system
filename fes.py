@@ -1,13 +1,16 @@
 import heapq
 
 
+# Future Event Set - a min-heap ordered by event time
 class FES:
     def __init__(self):
         self.events = []
 
+    # Push a new event onto the heap
     def add(self, event):
         heapq.heappush(self.events, event)
 
+    # Pop and return the next (earliest) event
     def next(self):
         return heapq.heappop(self.events)
 

@@ -2,10 +2,14 @@ import numpy as np
 from event import Event
 from fes import FES
 
+# Quick sanity check / scratch script to verify FES and Event work correctly
+# Runs a simple Poisson arrival process with lambda = 0.85 for T = 10 time units
+
 T = 10
 
 fes = FES()
 
+# Schedule the first arrival
 time = np.random.exponential(1 / 0.85)
 e = Event(time, Event.ARRIVAL, "task")
 fes.add(e)

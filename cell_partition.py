@@ -1,7 +1,8 @@
 from cell import Cell
 import math
 
-# Comment goes heree
+# Partitions the belief space [0,1]^2 into a grid of cells of width epsilon
+# Used by the backpressure policy to count tasks per cell
 class CellPartition():
     def __init__(self, epsilon: float):
         self.epsilon = epsilon
@@ -18,6 +19,7 @@ class CellPartition():
                 cell = Cell(i,j)
                 self.all_cells.append(cell)
 
+    # Map a belief value zc1 to the corresponding Cell in the partition
     def cell_of(self, zc1):
         zc2 = 1 - zc1
 

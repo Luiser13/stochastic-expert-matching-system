@@ -2,11 +2,11 @@ from abc import ABC, abstractmethod
 import random
 
 """
-This file defines the abstract class MatchingPolicy, which is the base class 
-for all matching policies. It defines the interface for matching an available expert 
+This file defines the abstract class MatchingPolicy, which is the base class
+for all matching policies. It defines the interface for matching an available expert
 to a task in the pool.
 """
-# Simulator not implemented yet.
+
 class MatchingPolicy(ABC):
 
     def __init__(self):
@@ -14,6 +14,7 @@ class MatchingPolicy(ABC):
         pass
 
     # Matches an available expert to a task in the pool
+    # Expert selection is always uniform random, task selection is policy-dependent
     def match(self, available_experts, task_pool):
         expert = self.chooseExpert(available_experts)
         task = self.chooseTask(expert, task_pool)
