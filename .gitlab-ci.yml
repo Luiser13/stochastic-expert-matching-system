@@ -2,9 +2,18 @@ image: python:3.14.1
 
 stages:
   - test
+  - lint
 
 run_tests:
   stage: test
   script:
     - pip3 install -r requirements.txt
     - python3 -m unittest discover -s tests -v
+
+lint:
+  stage: lint
+  allow_failure: true #we want to be aware of the issues, not making it break the pipeline
+  when: always
+  script:
+    - pip3 install flake8
+    - flake8 . --max-line-length=120 --ignore=E501,W503
