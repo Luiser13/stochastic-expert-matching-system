@@ -76,6 +76,34 @@ This update increases the probability of task types that are more likely to caus
 
 \subsection*{Matching Algorithms}
 
+\subsection*{Random Matching}
+
+The random matching policy does not use any information about task belief (mixed type). Whenever a match is possible, one waiting expert is chosen uniformly at random, and that expert is assigned a task selected uniformly at random from the task pool. This is the simplest approach, but ignores useful information about which experts are more likely to succeed on particular tasks.
+
+\subsection*{Backpressure Matching}
+
+The backpressure algorithm uses the belief information of tasks and estimates how assigning a task will affect the future system state. \\
+For a parameter $\epsilon>0$ and indices$ k,l=0,1,\dots,\left\lceil \frac{1}{\epsilon}-1\right\rceil$,
+define the cells
+$$
+A_{k,l}=[\epsilon k,\epsilon(k+1))\times[\epsilon l,\epsilon(l+1)).
+$$
+These cells partition the half-open square $[0,1)^2$.\\
+Let $Z$ denote the set of all possible mixed-types. For each $z\in Z$ and time $t\geq 0$, let $N_z(t)$ be the number of tasks in the system with mixed-type $z$. For each cell $A_{k,l}$, define
+$$
+N_{k,l}(t)=\sum_{z\in A_{k,l}} N_z(t)
+$$
+the number of tasks whose mixed-types lie in cell $A_{k,l}$ at time $t$.\\
+For an expert $s$ and a task with mixed-type $z$, the backpressure value is
+$$
+w_{s,z}(t)=N_{k_1,l_1}(t)-\psi_s(z)\,N_{k_2,l_2}(t),
+$$
+where $(k_1,l_1)$ is such that $z\in A_{k_1,l_1}$ and $(k_2,l_2)$ is such that $\phi_s(z)\in A_{k_2,l_2}$.
+The first term measures how many tasks currently have belief close to $z$, while the second term estimates the expected future congestion created if the expert fails and the task returns with updated mixed-type $\phi_s(z)$. Therefore, a high backpressure indicates that assigning the task is desirable. \\
+Using this, the backpressure matching algorithm assign tasks as follow: at time $t$, choose one idle expert $s$ uniformly at random. Among all mixed-types $z$ for which $N_z(t)>0$, compute the backpressure values $w_{s,z}(t)$. Select a mixed-type achieving
+$$\arg\max_{z\in Z:\,N_z(t)>0} w_{s,z}(t).$$
+If multiple tasks have that mixed-type, choose one of them uniformly at random and assign it to expert $s$.
+
 \section*{Simulation Design}
 \subsection*{Discrete-Event Simulation}
 \subsection*{Experimental Setup}
@@ -119,17 +147,23 @@ This is the 4e extra experiment
 \section*{Conclusion}
 \begin{thebibliography}{9}
 \bibitem{Harrison}
-P. R. Harrison and J. G. Kovalchik,
+P.~R.~Harrison and J.~G.~Kovalchik,
 ``Expert Systems and Uncertainty,''
 in \textit{The Handbook of Applied Expert Systems},
-J. Liebowitz, Ed.,
-CRC Press, 1997.
+J.~Liebowitz, Ed.,
+CRC Press, Boca Raton, FL, 1997.
 
 \bibitem{Ogheneovo}
-Ogheneovo, Edward E., and Promise A. Nlerum. "Managing Uncertainty in Artificial Intelligence and Expert Systems Using Bayesian Theory and Probabilistic Reasoning." American Journal of Engineering Research (AJER) 9.3 (2020): 53-59.
+E.~E.~Ogheneovo and P.~A.~Nlerum,
+``Managing Uncertainty in Artificial Intelligence and Expert Systems Using Bayesian Theory and Probabilistic Reasoning,''
+\textit{American Journal of Engineering Research (AJER)},
+vol.~9, no.~3, pp.~53--59, 2020.
 
 \bibitem{Shah}
-Shah, Virag, et al. "Adaptive matching for expert systems with uncertain task types." Operations Research 68.5 (2020): 1403-1424.
+V.~Shah, et al.,
+``Adaptive Matching for Expert Systems with Uncertain Task Types,''
+\textit{Operations Research},
+vol.~68, no.~5, pp.~1403--1424, 2020.
 
 
 \end{thebibliography}
