@@ -83,25 +83,19 @@ The random matching policy does not use any information about task belief (mixed
 \subsection*{Backpressure Matching}
 
 The backpressure algorithm uses the belief information of tasks and estimates how assigning a task will affect the future system state. \\
-For a parameter $\epsilon>0$ and indices$ k,l=0,1,\dots,\left\lceil \frac{1}{\epsilon}-1\right\rceil$,
+For a parameter $\epsilon>0$ and indices $k,l=0,1,\dots,\left\lceil\frac{1}{\epsilon}-1\right\rceil$,
 define the cells
-$$
-A_{k,l}=[\epsilon k,\epsilon(k+1))\times[\epsilon l,\epsilon(l+1)).
-$$
+$$A_{k,l}=[\epsilon k,\epsilon(k+1))\times[\epsilon l,\epsilon(l+1))$$
 These cells partition the half-open square $[0,1)^2$.\\
 Let $Z$ denote the set of all possible mixed-types. For each $z\in Z$ and time $t\geq 0$, let $N_z(t)$ be the number of tasks in the system with mixed-type $z$. For each cell $A_{k,l}$, define
-$$
-N_{k,l}(t)=\sum_{z\in A_{k,l}} N_z(t)
-$$
+$$N_{k,l}(t)=\sum_{z\in A_{k,l}} N_z(t)$$
 the number of tasks whose mixed-types lie in cell $A_{k,l}$ at time $t$.\\
 For an expert $s$ and a task with mixed-type $z$, the backpressure value is
-$$
-w_{s,z}(t)=N_{k_1,l_1}(t)-\psi_s(z)\,N_{k_2,l_2}(t),
-$$
+$$w_{s,z}(t)=N_{k_1,l_1}(t)-\psi_s(z)\,N_{k_2,l_2}(t)$$
 where $(k_1,l_1)$ is such that $z\in A_{k_1,l_1}$ and $(k_2,l_2)$ is such that $\phi_s(z)\in A_{k_2,l_2}$.
 The first term measures how many tasks currently have belief close to $z$, while the second term estimates the expected future congestion created if the expert fails and the task returns with updated mixed-type $\phi_s(z)$. Therefore, a high backpressure indicates that assigning the task is desirable. \\
 Using this, the backpressure matching algorithm assign tasks as follow: at time $t$, choose one idle expert $s$ uniformly at random. Among all mixed-types $z$ for which $N_z(t)>0$, compute the backpressure values $w_{s,z}(t)$. Select a mixed-type achieving
-$$\arg\max_{z\in Z:\,N_z(t)>0} w_{s,z}(t).$$
+$$\arg\max_{z\in Z:\,N_z(t)>0} w_{s,z}(t)$$
 If multiple tasks have that mixed-type, choose one of them uniformly at random and assign it to expert $s$.
 
 \section*{Simulation Design}
