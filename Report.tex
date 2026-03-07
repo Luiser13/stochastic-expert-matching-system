@@ -18,7 +18,7 @@
 
 \title{Comparing Random and Backpressure Matching in Expert Systems Under Uncertainty}
 \author{
-Jose Maria Ramos Gil Dias Batista - XXXXXXX \\
+Jose Maria Ramos Gil Dias Batista - 1976265 \\
 Luis Rodriguez Pacheco - 1803530 \\
 Jingxuan Zhang - 2088746
 }
@@ -104,8 +104,10 @@ If multiple tasks have that mixed-type, choose one of them uniformly at random a
 
 \section*{Results and Discussion}
 \subsection*{Random Policy Performance}
+
 \begin{center}
-\captionof{table}{4b table rename later}
+\captionof{table}{Sojourn times with a $95\%$ using the random algorithm}
+\resizebox{\columnwidth}{!}{
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 \diagbox{$\lambda$}{$\delta$} & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\ \hline
@@ -116,11 +118,13 @@ If multiple tasks have that mixed-type, choose one of them uniformly at random a
 0.83 & 13.25 ± 0.13 & 6.36 ± 0.03 & 4.48 ± 0.02 & 3.61 ± 0.02 & 3.21 ± 0.02 \\ \hline
 0.85 & 17.52 ± 0.22 & 7.05 ± 0.04 & 4.78 ± 0.02 & 3.83 ± 0.02 & 3.36 ± 0.02 \\ \hline
 \end{tabular}
+}
 \end{center}
 
 \subsection*{Backpressure Policy Performance}
 \begin{center}
-\captionof{table}{4c table rename later}
+\captionof{table}{Sojourn times with a $95\%$ using the backpressure algorithm}
+\resizebox{\columnwidth}{!}{
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 \diagbox{$\lambda$}{$\delta$} & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\ \hline
@@ -131,14 +135,30 @@ If multiple tasks have that mixed-type, choose one of them uniformly at random a
 0.83 & 9.02 ± 0.05 & 5.72 ± 0.03 & 4.29 ± 0.02 & 3.55 ± 0.02 & 3.18 ± 0.01 \\ \hline
 0.85 & 10.44 ± 0.07 & 6.27 ± 0.03 & 4.58 ± 0.02 & 3.74 ± 0.02 & 3.33 ± 0.02 \\ \hline
 \end{tabular}
+}
 \end{center}
 
 \subsection*{Comparison}
+
+From our results, it is clear that the backpressure algorithm significantly outperforms the random algorithm, particularly the more $\delta$ differs from $a$. When $\delta$ approaches $a$ however, the algorithms perform about equally well. This is because in the current system, when $\delta = a$ the experts become essentially indistinguishable. Both their chances to successfully complete a task of type 1 become equal, and their chances to successfully complete a task of type 2 become equal. Thus, past failures do not grant any information anymore about a task's real type and the random algorithm actually becomes one of the most effective algorithms. Overall, it is clear that an algorithm that takes into account the past failures with a task performs better than an algorithm that decides randomly.
 
 \subsection*{Grid Resolution Sensitivity}
 This is the 4e extra experiment
 
 \section*{Conclusion}
+
+In this report, we studied an expert system with uncertain task types and compared two different ways to assign tasks: a random algorithm and the backpressure algorithm. Using a discrete-event simulation, we evaluated both algorithms under different combinations of parameters in a system with two asymmetric experts and two task types.
+
+The results show that the backpressure algorithm consistently performs better than the random algorithm in terms of mean sojourn time. Its advantage is strongest when the experts have clearly different strengths, because in that case failed attempts provide useful information about a task's real type. By incorporating Bayesian belief updates and accounting for future congestion, the backpressure algorithm makes more informed decisions and improves overall system performance. In contrast, the random algorithm ignores this information and therefore becomes less efficient when experts need to be matched with tasks they are good at.
+
+We also observed that the performance gap between the two algorithms decreases as $\delta$ approaches $a$. In that case, the experts become more similar, and failures reveal less information about task types. As a result, the benefit of assigning tasks based on current type belief becomes smaller, and the random algorithm performs nearly as well as the backpressure algorithm. This confirms that the value of adaptive matching is closely tied to how informative past failures are.
+
+\textbf{(write something about the grid resolution sensitivity experiment)}
+
+Overall, the study confirms that exploiting uncertainty information through Bayesian updates and assignments based on congestion can substantially improve performance in expert systems. The backpressure approach is therefore a strong alternative to simple random matching when task types are hidden and expert skills are heterogeneous.
+
+A couple of small fixes elsewhere in your La
+
 \begin{thebibliography}{9}
 \bibitem{Harrison}
 P.~R.~Harrison and J.~G.~Kovalchik,
@@ -166,6 +186,17 @@ vol.~68, no.~5, pp.~1403--1424, 2020.
 \section*{Acknowledgements}
 \subsection*{Personal Contributions}
 
+\subsection*{Jose Maria Ramos Gil Dias Batista}
+
+
+
+\subsection*{Luis Rodriguez Pacheco}
+
+
+
+\subsection*{Jingxuan Zhang}
+
+Wrote code about running the simulation with given parameters. Wrote the literature overview, model, results and conclusion sections of the report.
 
 % We will be testing our model with various parameters to compare the performances 
 % of the random algorithm and the backpressure algorithm. We first tested our model 
