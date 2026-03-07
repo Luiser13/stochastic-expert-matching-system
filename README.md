@@ -14,6 +14,31 @@ pip install numpy scipy matplotlib
 Clone the repository:
 ```
 git clone https://gitlab.tue.nl/2mbs40/academic-year-2025-2026/assignment-1/Group_31.git
+
+
+```
+## Quick Start
+1. Install dependencies:
+```bash
+pip3 install -r requirements.txt
+```
+
+2. Verify installation (~6 seconds):
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+3. Run all experiments:
+```bash
+python Experiments/run_all_seq.py
+```
+
+Or run individual experiments:
+```bash
+python Experiments/task_4a.py  # Warmup analysis
+python Experiments/task_4b.py  # Random policy
+python Experiments/task_4c.py  # Backpressure policy
+python Experiments/task_4e.py  # Epsilon sensitivity
 ```
 
 ## Project Structure
@@ -174,7 +199,16 @@ python Experiments/task_4a.py
 python Experiments/task_4b.py
 python Experiments/task_4c.py
 python Experiments/task_4e.py
+
+
 ```
+## Testing
+Run all tests locally:
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests run automatically on every push via GitLab CI/CD. The pipeline also runs `flake8` for code style checks.
 
 ## Authors
 Jose Maria Ramos Gil Dias Batista  
@@ -183,3 +217,6 @@ Jingxuan Zhang
 
 ## Project Status
 This repository is maintained by the authors listed above from 04/02/2026 – 09/03/2026
+
+## License
+MIT License - see [LICENSE](LICENSE) for details.
