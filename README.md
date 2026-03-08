@@ -17,7 +17,7 @@ git clone https://gitlab.tue.nl/2mbs40/academic-year-2025-2026/assignment-1/Grou
 
 
 ```
-## Quick Start
+## Quick Start and Usage
 1. Install dependencies:
 ```bash
 pip3 install -r requirements.txt
@@ -187,21 +187,6 @@ classDiagram
     Expert --> "0..1" Task : working on
 ```
 
-## Usage
-Run all experiments sequentially:
-```
-python Experiments/run_all.py
-```
-
-Run individual experiments:
-```
-python Experiments/task_4a.py
-python Experiments/task_4b.py
-python Experiments/task_4c.py
-python Experiments/task_4e.py
-
-
-```
 ## Testing
 Run all tests locally:
 ```bash
