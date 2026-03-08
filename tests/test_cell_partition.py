@@ -53,7 +53,7 @@ class TestCellPartition(unittest.TestCase):
     def test_cell_of_edge_case_one(self):
         # Edge case: z_c1 = 1.0
         # floor(1.0 / 0.25) = 4, which may exceed max index
-        _cell = self.partition.cell_of(1.0)
+        self.partition.cell_of(1.0)
     
     def test_different_epsilon(self):
         # epsilon = 0.1 creates a 10x10 grid
