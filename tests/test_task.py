@@ -28,14 +28,14 @@ class TestTask(unittest.TestCase):
         task = Task(true_type=1, arrival_time=0.0)
         initial_belief = task.mixed_type
         
-        task.update_belief(expert_id=1, system_model=self.system)
+        task.update_belief(expert_type=1, system_model=self.system)
         
         self.assertNotEqual(task.mixed_type, initial_belief)
     
     def test_update_belief_maintains_valid_distribution(self):
         task = Task(true_type=1, arrival_time=0.0)
         
-        task.update_belief(expert_id=1, system_model=self.system)
+        task.update_belief(expert_type=1, system_model=self.system)
         
         zc1, zc2 = task.mixed_type
         self.assertAlmostEqual(zc1 + zc2, 1.0, places=10)
@@ -47,10 +47,10 @@ class TestTask(unittest.TestCase):
     def test_multiple_belief_updates(self):
         task = Task(true_type=2, arrival_time=0.0)
         
-        task.update_belief(expert_id=1, system_model=self.system)
+        task.update_belief(expert_type=1, system_model=self.system)
         after_first = task.mixed_type
         
-        task.update_belief(expert_id=2, system_model=self.system)
+        task.update_belief(expert_type=2, system_model=self.system)
         after_second = task.mixed_type
         
         self.assertNotEqual(after_first, after_second)
@@ -64,7 +64,7 @@ class TestTask(unittest.TestCase):
         task = Task(true_type=2, arrival_time=0.0)
         
         for _ in range(5):
-            task.update_belief(expert_id=2, system_model=self.system)
+            task.update_belief(expert_type=2, system_model=self.system)
         
         zc1, zc2 = task.mixed_type
         self.assertLess(zc1, 0.1)

@@ -21,7 +21,7 @@ class TestBackpressurePolicy(unittest.TestCase):
         self.expert2 = MockExpert(2)
     
     def test_initialization(self):
-        self.assertEqual(self.policy.epsilon, 0.25)
+        self.assertEqual(self.policy.cell_partition.epsilon, 0.25)
         self.assertIsNotNone(self.policy.system_model)
         self.assertIsNotNone(self.policy.cell_partition)
     
