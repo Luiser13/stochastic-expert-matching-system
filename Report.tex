@@ -33,6 +33,13 @@ We simulate a matching system where two experts process tasks whose true types a
 
 \section*{Introduction}
 
+In many real-world systems, tasks need to be assigned to workers without knowing exactly what kind of task it is. This happens in customer support, medical triage, and crowdsourcing, where the system has to make decisions based on incomplete information. As tasks get attempted and sometimes failed, the system can learn more about what type of task it is dealing with and use that to make better assignments.
+
+We look at a system with two experts and two task types, where the true type of each task is never known. Instead, the system keeps track of a belief about each task's type, called the mixed-type, which gets updated every time an expert fails at it. We compare two ways of assigning tasks: a Random algorithm that picks tasks without thinking, and a Backpressure algorithm that uses the belief information to make smarter choices based on how congested different parts of the system are. This setup follows the model introduced by Shah et al.~\cite{Shah}.
+
+We built a discrete-event simulation to test both algorithms across 30 different parameter combinations, varying the arrival rate and expert skill levels. On top of that, we ran an extra experiment to see how the grid resolution $\epsilon$ in the Backpressure algorithm affects its performance. Our main finding is that Backpressure can reduce the average time a task spends in the system by up to 40\%, but this advantage depends on how different the experts are, not on how fine the grid is.
+
+
 \section*{Literature Overview}
 
 Expert systems frequently operate in environments where information is incomplete or uncertain. According to Harrison\cite{Harrison}, various reasoning frameworks have been developed to address this challenge, including probabilistic reasoning, Bayesian inference, fuzzy logic, and other uncertainty-management techniques. In particular, Bayesian probability theory provides a mathematical framework for updating beliefs based on new evidence, allowing intelligent systems to reason under uncertain or incomplete information. \cite{Ogheneovo}\\
@@ -50,9 +57,9 @@ The success probabilities is based on two parameters a and $\delta$, where $0 < 
 \begin{table}[h]
 \centering
 \begin{tabular}{c|cc}
- success & expert type $s_1$ & expert type $s_2$ \\ \hline
-task type $c_1$ & $1-\frac{\delta}{2}$ & a \\
-task type $c_2$ & $1-\frac{\delta}{2}$ & $\delta$
+ & expert $s_1$ & expert $s_2$ \\ \hline
+task $c_1$ & $1-\frac{\delta}{2}$ & $1-\frac{\delta}{2}$ \\
+task $c_2$ & $a$ & $\delta$
 \end{tabular}
 \caption{success probability}
 \end{table}
@@ -106,7 +113,7 @@ If multiple tasks have that mixed-type, choose one of them uniformly at random a
 \subsection*{Random Policy Performance}
 
 \begin{center}
-\captionof{table}{Sojourn times with a $95\%$ using the random algorithm}
+\captionof{table}{Mean sojourn time $\pm$ 95\% CI using the Random algorithm}
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
@@ -123,7 +130,7 @@ If multiple tasks have that mixed-type, choose one of them uniformly at random a
 
 \subsection*{Backpressure Policy Performance}
 \begin{center}
-\captionof{table}{Sojourn times with a $95\%$ using the backpressure algorithm}
+\captionof{table}{Mean sojourn time $\pm$ 95\% CI using the Backpressure algorithm}
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
@@ -156,8 +163,6 @@ We also observed that the performance gap between the two algorithms decreases a
 \textbf{(write something about the grid resolution sensitivity experiment)}
 
 Overall, the study confirms that exploiting uncertainty information through Bayesian updates and assignments based on congestion can substantially improve performance in expert systems. The backpressure approach is therefore a strong alternative to simple random matching when task types are hidden and expert skills are heterogeneous.
-
-A couple of small fixes elsewhere in your La
 
 \begin{thebibliography}{9}
 \bibitem{Harrison}
