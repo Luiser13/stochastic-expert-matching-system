@@ -89,4 +89,4 @@ class Experiment:
 
         # For 3 significant figures, relative error should be < 0.5%
         threshold = 0.005 if target_sig_figs >= 3 else 0.05
-        return relative_error < threshold
+        return bool(relative_error < threshold)
