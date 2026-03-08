@@ -15,6 +15,8 @@
 \usepackage{caption}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{algorithm}
+\usepackage{algorithmic}
 
 \title{Comparing Random and Backpressure Matching in Expert Systems Under Uncertainty}
 \author{
@@ -39,130 +41,161 @@ We look at a system with two experts and two task types, where the true type of 
 
 We built a discrete-event simulation to test both algorithms across 30 different parameter combinations, varying the arrival rate and expert skill levels. On top of that, we ran an extra experiment to see how the grid resolution $\epsilon$ in the Backpressure algorithm affects its performance. Our main finding is that Backpressure can reduce the average time a task spends in the system by up to 40\%, but this advantage depends on how different the experts are, not on how fine the grid is.
 
-
 \section*{Literature Overview}
 
-Expert systems frequently operate in environments where information is incomplete or uncertain. According to Harrison\cite{Harrison}, various reasoning frameworks have been developed to address this challenge, including probabilistic reasoning, Bayesian inference, fuzzy logic, and other uncertainty-management techniques. In particular, Bayesian probability theory provides a mathematical framework for updating beliefs based on new evidence, allowing intelligent systems to reason under uncertain or incomplete information. \cite{Ogheneovo}\\
-This assignment is based on the work of Shah et al \cite{Shah}, which proposes algorithms to efficiently allocate tasks under uncertainty. The paper proposes a model of a task–expert system in which tasks of unknown type arrive dynamically and experts attempt to solve them. The system does not know the true type of a task, and instead maintains a posterior belief, referred to as mixed-type that is updated using Bayesian inference after each failed attempt. \\
-The authors show that simple task assignment strategies such as random or greedy matching, may perform poorly in such environments due to system-level externalities. Assigning an expert to an unsuitable task temporarily removes that expert from handling tasks that match their expertise, so simple matching algorithms that always assign experts to the most promising tasks can potentially reduce overall system efficiency. \\
-To address this issue, Shah et al. introduce a backpressure-based matching policy, inspired by techniques used in wireless networking and queueing theory. The backpressure algorithm assigns tasks to experts based on a measure of congestion in different task queues and the expected effect of an assignment on future system states. The authors prove that the backpressure policy is throughput-optimal, meaning it can stabilize the system for any task arrival rate that is theoretically manageable. \\
-The paper also evaluates the model through simulations and empirical analysis using data from Math.StackExchange Q\&A platform. The results demonstrate that the backpressure algorithm significantly outperforms greedy and random algorithm in terms of throughput and system stability, which supports the findings of the study. 
+Expert systems frequently operate in environments where information is incomplete or uncertain. According to Harrison~\cite{Harrison}, various reasoning frameworks have been developed to address this challenge, including probabilistic reasoning, Bayesian inference, fuzzy logic, and other uncertainty-management techniques. In particular, Bayesian probability theory provides a mathematical framework for updating beliefs based on new evidence, allowing intelligent systems to reason under uncertain or incomplete information~\cite{Ogheneovo}.
+
+This assignment is based on the work of Shah et al.~\cite{Shah}, which proposes algorithms to efficiently allocate tasks under uncertainty. The paper proposes a model of a task--expert system in which tasks of unknown type arrive dynamically and experts attempt to solve them. The system does not know the true type of a task, and instead maintains a posterior belief, referred to as mixed-type, that is updated using Bayesian inference after each failed attempt.
+
+The authors show that simple task assignment strategies such as random or greedy matching may perform poorly in such environments due to system-level externalities. Assigning an expert to an unsuitable task temporarily removes that expert from handling tasks that match their expertise, so simple matching algorithms can potentially reduce overall system efficiency.
+
+To address this issue, Shah et al.\ introduce a backpressure-based matching policy, inspired by techniques used in wireless networking and queueing theory~\cite{Tassiulas}. The backpressure algorithm assigns tasks to experts based on a measure of congestion in different task queues and the expected effect of an assignment on future system states. The authors prove that the backpressure policy is throughput-optimal, meaning it can stabilize the system for any task arrival rate that is theoretically manageable.
+
+The paper also evaluates the model through simulations and empirical analysis using data from the Math.StackExchange Q\&A platform. The results demonstrate that the backpressure algorithm significantly outperforms greedy and random algorithms in terms of throughput and system stability.
 
 \section*{The Model}
 
 \subsection*{System Description}
-We consider an expert system with two task types $c_1$, $c_2$, and two expert types $s_1$, $s_2$. Tasks arrive according to a Poisson process with rate $\lambda$ and are added to a common task pool.Each task is either type $c_1$ or $c_2$ with probability $\frac{1}{2}$. the true task type is not observed by the system. Instead, each task is associated with a belief about it's type (mix-type): $z = (z_{c_1}, z_{c_2})$, where $z_{c_i}$ represents the probability that a task is of type $c_i$. \\
-Each expert can process only one task at a time, and the time required for an expert to process a task follows an exponential distribution with rate 1. After processing, if the expert successes on completing the task, the task leaves the system. If the expert fails, the task returns to the task pool.\\
-The success probabilities is based on two parameters a and $\delta$, where $0 < a < 1$ and $\delta$ is a small positive value. The success probabilities are as follows: \\
-\begin{table}[h]
+We consider an expert system with two task types $c_1$, $c_2$, and two expert types $s_1$, $s_2$. Tasks arrive according to a Poisson process with rate $\lambda$ and are added to a common task pool. Each task is either type $c_1$ or $c_2$ with probability $\frac{1}{2}$. The true task type is not observed by the system. Instead, each task is associated with a belief about its type (mixed-type): $z = (z_{c_1}, z_{c_2})$, where $z_{c_i}$ represents the probability that a task is of type $c_i$.
+
+Each expert can process only one task at a time, and the time required for an expert to process a task follows an exponential distribution with rate 1. After processing, if the expert succeeds the task leaves the system. If the expert fails, the task returns to the task pool.
+
+The success probabilities are based on two parameters $a$ and $\delta$, where $0 < a < 1$ and $\delta$ is a small positive value:
+
+\begin{table}[H]
 \centering
 \begin{tabular}{c|cc}
  & expert $s_1$ & expert $s_2$ \\ \hline
 task $c_1$ & $1-\frac{\delta}{2}$ & $1-\frac{\delta}{2}$ \\
 task $c_2$ & $a$ & $\delta$
 \end{tabular}
-\caption{success probability}
+\caption{Success probabilities $p_{s,c}$}
 \end{table}
 
-When a task arrives, the system has no knowledge about it's type, so mix-type is initiated as  $z = (0.5, 0.5)$
-
-When an expert $s_i$ attempts a task with current mixed-type
-$z=(z_{c_1},z_{c_2})$,
-the probability that the expert $s_i$ fails is
+When a task arrives, the system has no knowledge about its type, so the mixed-type is initialised as $z = (0.5, 0.5)$. When an expert $s_i$ attempts a task with current mixed-type $z=(z_{c_1},z_{c_2})$, the probability that expert $s_i$ fails is
 $$
-\psi_{s_i}(z)=z_{c_1}(1-p_{s_i,c_1})+z_{c_2}(1-p_{s_i,c_2}).
-$$, where $p_{s_i,c_j}$ denotes the success probability of expert $s_i$ on task type $c_j$, which can be found in the table above. 
-If failure occurs, the mixed-type is updated via Bayes' rule to
+\psi_{s_i}(z)=z_{c_1}(1-p_{s_i,c_1})+z_{c_2}(1-p_{s_i,c_2}),
 $$
-\phi_{s_i(z)}=\left(
-\frac{z_{c_1}(1-p_{s_i,c_1})}{\psi_{s_i}(z)},
+where $p_{s_i,c_j}$ denotes the success probability of expert $s_i$ on task type $c_j$. If failure occurs, the mixed-type is updated via Bayes' rule to
+$$
+\varphi_{s_i}(z)=\left(
+\frac{z_{c_1}(1-p_{s_i,c_1})}{\psi_{s_i}(z)},\
 \frac{z_{c_2}(1-p_{s_i,c_2})}{\psi_{s_i}(z)}
 \right).
 $$
-This update increases the probability of task types that are more likely to cause failure for the chosen expert. As tasks experience more failures, the system becomes more confident about their true type.
+This update increases the probability of task types that are more likely to cause failure for the chosen expert.
 
 \subsection*{Matching Algorithms}
 
-\subsection*{Random Matching}
+\subsubsection*{Random Matching}
+The random matching policy does not use any information about task belief. Whenever a match is possible, one idle expert is chosen uniformly at random, and that expert is assigned a task selected uniformly at random from the task pool.
 
-The random matching policy does not use any information about task belief (mixed type). Whenever a match is possible, one waiting expert is chosen uniformly at random, and that expert is assigned a task selected uniformly at random from the task pool. This is the simplest approach, but ignores useful information about which experts are more likely to succeed on particular tasks.
-
-\subsection*{Backpressure Matching}
-
-The backpressure algorithm uses the belief information of tasks and estimates how assigning a task will affect the future system state. \\
-For a parameter $\epsilon>0$ and indices $k,l=0,1,\dots,\left\lceil\frac{1}{\epsilon}-1\right\rceil$,
-define the cells
-$$A_{k,l}=[\epsilon k,\epsilon(k+1))\times[\epsilon l,\epsilon(l+1))$$
-These cells partition the half-open square $[0,1)^2$.\\
-Let $Z$ denote the set of all possible mixed-types. For each $z\in Z$ and time $t\geq 0$, let $N_z(t)$ be the number of tasks in the system with mixed-type $z$. For each cell $A_{k,l}$, define
-$$N_{k,l}(t)=\sum_{z\in A_{k,l}} N_z(t)$$
-the number of tasks whose mixed-types lie in cell $A_{k,l}$ at time $t$.\\
-For an expert $s$ and a task with mixed-type $z$, the backpressure value is
+\subsubsection*{Backpressure Matching}
+The backpressure algorithm uses the belief information of tasks to estimate how each assignment will affect future system state. It partitions the belief space $[0,1)^2$ into cells $A_{k,l}=[\epsilon k,\epsilon(k+1))\times[\epsilon l,\epsilon(l+1))$ and computes a backpressure value for each task:
 $$w_{s,z}(t)=N_{k_1,l_1}(t)-\psi_s(z)\,N_{k_2,l_2}(t)$$
-where $(k_1,l_1)$ is such that $z\in A_{k_1,l_1}$ and $(k_2,l_2)$ is such that $\phi_s(z)\in A_{k_2,l_2}$.
-The first term measures how many tasks currently have belief close to $z$, while the second term estimates the expected future congestion created if the expert fails and the task returns with updated mixed-type $\phi_s(z)$. Therefore, a high backpressure indicates that assigning the task is desirable. \\
-Using this, the backpressure matching algorithm assign tasks as follow: at time $t$, choose one idle expert $s$ uniformly at random. Among all mixed-types $z$ for which $N_z(t)>0$, compute the backpressure values $w_{s,z}(t)$. Select a mixed-type achieving
-$$\arg\max_{z\in Z:\,N_z(t)>0} w_{s,z}(t)$$
-If multiple tasks have that mixed-type, choose one of them uniformly at random and assign it to expert $s$.
+where $N_{k,l}(t)$ counts tasks in cell $A_{k,l}$, $(k_1,l_1)$ is the cell containing $z$, and $(k_2,l_2)$ is the cell containing $\varphi_s(z)$. One idle expert is chosen uniformly at random and assigned the task with maximum backpressure, with ties broken uniformly at random. The full definition is given in the Appendix.
 
 \section*{Simulation Design}
+
 \subsection*{Discrete-Event Simulation}
+
+We implemented the simulation in Python using a continuous-time discrete-event approach. The system moves forward in time by processing two types of events: \textsc{Arrival} (a new task shows up) and \textsc{Completion} (an expert finishes working on a task). These events are kept in a Future Event Set (FES), which is a min-heap that always gives us the next event in chronological order. The pseudocode is given in Algorithm 1.
+
+Matching is triggered both when a task arrives (in case an expert is free) and when an expert finishes (in case tasks are waiting). This way no expert ever sits idle while there are tasks in the pool.
+
+We used an object-oriented design with a strategy pattern for the matching logic. There is an abstract \texttt{MatchingPolicy} class that defines the interface, and \texttt{RandomPolicy} and \texttt{BackpressurePolicy} are concrete subclasses that implement \texttt{chooseTask} differently. The simulation engine just holds a reference to whichever policy it is using, so swapping algorithms does not require changing the event loop at all. The main classes are \texttt{Task} (stores the true type, belief, and timing info), \texttt{Expert} (tracks whether it is busy), \texttt{ExpertPool} (finds idle experts), \texttt{SystemModel} (computes $\psi_s$ and $\varphi_s$), and \texttt{CellPartition} (maps beliefs to grid cells for Backpressure).
+
+The system is built to be easy to extend. Adding new expert types just means adding entries to the configuration list and the success probability table in \texttt{SystemModel}. New matching algorithms only need to subclass \texttt{MatchingPolicy} and override \texttt{chooseTask}, without touching anything else.
+
 \subsection*{Experimental Setup}
 
+We first need to figure out a good warmup period. At the start of each simulation the task pool is empty, so the first few tasks get assigned immediately and have artificially low sojourn times. To find where this transient ends, we use Welch's method~\cite{Law} on the heaviest parameter setting ($\lambda = 0.85$, $\delta = 0.1$, $a = 0.5$), since this is the system that takes the longest to stabilize.
+
+We ran 25 replications of length $T = 50{,}000$ with no warmup, collected the sojourn times in order, averaged across replications at each task index, and smoothed the result with a moving average of window size 2000. Then we took the steady-state mean from the last 20\% of the smoothed series and found where the curve first enters a 5\% band around it. This gave us a warmup cutoff of about $t = 2{,}360$, so we rounded up to $t_w = 2{,}500$ to be safe.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{WelchMethod_Final.png}
+    \caption{Welch's method: smoothed average sojourn time across 25 replications. The red dashed line marks the warmup cutoff at $t \approx 2{,}360$.}
+\end{figure}
+
+For the simulation length, we ran 25 replications at different checkpoints ($T = 2000, 5000, 10000, 20000, 30000, 50000$) and checked when the mean sojourn time stops changing much. It stabilizes around $T = 20{,}000$, but the variance across replications stays high because of heavy-tailed sojourn times at this load. We went with $T = 50{,}000$ which gives us about 42{,}000 post-warmup departures per replication.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{SimLenConvg_Final.png}
+    \caption{Mean sojourn time vs simulation length. Error bars show standard deviation across replications.}
+\end{figure}
+
+For each parameter combination, we use an adaptive number of replications. We start with 30, each with its own random seed for reproducibility. After each batch we compute a 95\% confidence interval using the $t$-distribution. If the CI half-width is more than 0.5\% of the mean, we run another batch of 10, up to a max of 500. This way harder settings automatically get more replications while easier ones stop early.
+
 \section*{Results and Discussion}
+
 \subsection*{Random Policy Performance}
 
-\begin{center}
-\captionof{table}{Mean sojourn time $\pm$ 95\% CI using the Random algorithm}
+\begin{table}[H]
+\centering
+\caption{Mean sojourn time $\pm$ 95\% CI using the Random algorithm}
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 \diagbox{$\lambda$}{$\delta$} & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\ \hline
-0.75 & 7.09 ± 0.04 & 4.58 ± 0.02 & 3.56 ± 0.02 & 3.03 ± 0.01 & 2.73 ± 0.01 \\ \hline
-0.77 & 8.01 ± 0.05 & 4.93 ± 0.02 & 3.74 ± 0.02 & 3.15 ± 0.01 & 2.83 ± 0.01 \\ \hline
-0.79 & 9.17 ± 0.06 & 5.30 ± 0.03 & 3.95 ± 0.02 & 3.31 ± 0.02 & 2.95 ± 0.01 \\ \hline
-0.81 & 10.87 ± 0.09 & 5.76 ± 0.03 & 4.20 ± 0.02 & 3.46 ± 0.02 & 3.07 ± 0.01 \\ \hline
-0.83 & 13.25 ± 0.13 & 6.36 ± 0.03 & 4.48 ± 0.02 & 3.61 ± 0.02 & 3.21 ± 0.02 \\ \hline
-0.85 & 17.52 ± 0.22 & 7.05 ± 0.04 & 4.78 ± 0.02 & 3.83 ± 0.02 & 3.36 ± 0.02 \\ \hline
+0.75 & 7.09 $\pm$ 0.04 & 4.58 $\pm$ 0.02 & 3.56 $\pm$ 0.02 & 3.03 $\pm$ 0.01 & 2.73 $\pm$ 0.01 \\ \hline
+0.77 & 8.01 $\pm$ 0.05 & 4.93 $\pm$ 0.02 & 3.74 $\pm$ 0.02 & 3.15 $\pm$ 0.01 & 2.83 $\pm$ 0.01 \\ \hline
+0.79 & 9.17 $\pm$ 0.06 & 5.30 $\pm$ 0.03 & 3.95 $\pm$ 0.02 & 3.31 $\pm$ 0.02 & 2.95 $\pm$ 0.01 \\ \hline
+0.81 & 10.87 $\pm$ 0.09 & 5.76 $\pm$ 0.03 & 4.20 $\pm$ 0.02 & 3.46 $\pm$ 0.02 & 3.07 $\pm$ 0.01 \\ \hline
+0.83 & 13.25 $\pm$ 0.13 & 6.36 $\pm$ 0.03 & 4.48 $\pm$ 0.02 & 3.61 $\pm$ 0.02 & 3.21 $\pm$ 0.02 \\ \hline
+0.85 & 17.52 $\pm$ 0.22 & 7.05 $\pm$ 0.04 & 4.78 $\pm$ 0.02 & 3.83 $\pm$ 0.02 & 3.36 $\pm$ 0.02 \\ \hline
 \end{tabular}
 }
-\end{center}
+\end{table}
+
+Mean sojourn time increases with $\lambda$ across all values of $\delta$, which makes sense since higher arrival rates push the system closer to its capacity. The growth is superlinear in the $\delta = 0.1$ column, going from 7.09 at $\lambda = 0.75$ to 17.52 at $\lambda = 0.85$. Increasing $\delta$ reduces sojourn times because expert $s_2$ becomes better at $c_2$ tasks, meaning fewer failed attempts and less recirculation.
 
 \subsection*{Backpressure Policy Performance}
-\begin{center}
-\captionof{table}{Mean sojourn time $\pm$ 95\% CI using the Backpressure algorithm}
+
+\begin{table}[H]
+\centering
+\caption{Mean sojourn time $\pm$ 95\% CI using the Backpressure algorithm}
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 \diagbox{$\lambda$}{$\delta$} & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\ \hline
-0.75 & 5.94 ± 0.03 & 4.27 ± 0.02 & 3.45 ± 0.02 & 2.99 ± 0.01 & 2.73 ± 0.01 \\ \hline
-0.77 & 6.49 ± 0.03 & 4.56 ± 0.02 & 3.63 ± 0.02 & 3.11 ± 0.02 & 2.82 ± 0.01 \\ \hline
-0.79 & 7.15 ± 0.04 & 4.89 ± 0.02 & 3.83 ± 0.02 & 3.24 ± 0.02 & 2.94 ± 0.01 \\ \hline
-0.81 & 7.98 ± 0.04 & 5.27 ± 0.03 & 4.05 ± 0.02 & 3.40 ± 0.02 & 3.06 ± 0.01 \\ \hline
-0.83 & 9.02 ± 0.05 & 5.72 ± 0.03 & 4.29 ± 0.02 & 3.55 ± 0.02 & 3.18 ± 0.01 \\ \hline
-0.85 & 10.44 ± 0.07 & 6.27 ± 0.03 & 4.58 ± 0.02 & 3.74 ± 0.02 & 3.33 ± 0.02 \\ \hline
+0.75 & 5.94 $\pm$ 0.03 & 4.27 $\pm$ 0.02 & 3.45 $\pm$ 0.02 & 2.99 $\pm$ 0.01 & 2.73 $\pm$ 0.01 \\ \hline
+0.77 & 6.49 $\pm$ 0.03 & 4.56 $\pm$ 0.02 & 3.63 $\pm$ 0.02 & 3.11 $\pm$ 0.02 & 2.82 $\pm$ 0.01 \\ \hline
+0.79 & 7.15 $\pm$ 0.04 & 4.89 $\pm$ 0.02 & 3.83 $\pm$ 0.02 & 3.24 $\pm$ 0.02 & 2.94 $\pm$ 0.01 \\ \hline
+0.81 & 7.98 $\pm$ 0.04 & 5.27 $\pm$ 0.03 & 4.05 $\pm$ 0.02 & 3.40 $\pm$ 0.02 & 3.06 $\pm$ 0.01 \\ \hline
+0.83 & 9.02 $\pm$ 0.05 & 5.72 $\pm$ 0.03 & 4.29 $\pm$ 0.02 & 3.55 $\pm$ 0.02 & 3.18 $\pm$ 0.01 \\ \hline
+0.85 & 10.44 $\pm$ 0.07 & 6.27 $\pm$ 0.03 & 4.58 $\pm$ 0.02 & 3.74 $\pm$ 0.02 & 3.33 $\pm$ 0.02 \\ \hline
 \end{tabular}
 }
-\end{center}
+\end{table}
+
+The same trends appear here but with lower values across the board. At $\delta = 0.1$ the Backpressure sojourn goes from 5.94 to 10.44, compared to 7.09 to 17.52 for Random. This suggests that belief-based matching becomes increasingly valuable as the system gets more loaded.
 
 \subsection*{Comparison}
 
-From our results, it is clear that the backpressure algorithm significantly outperforms the random algorithm, particularly the more $\delta$ differs from $a$. When $\delta$ approaches $a$ however, the algorithms perform about equally well. This is because in the current system, when $\delta = a$ the experts become essentially indistinguishable. Both their chances to successfully complete a task of type 1 become equal, and their chances to successfully complete a task of type 2 become equal. Thus, past failures do not grant any information anymore about a task's real type and the random algorithm actually becomes one of the most effective algorithms. Overall, it is clear that an algorithm that takes into account the past failures with a task performs better than an algorithm that decides randomly.
+From our results, it is clear that the backpressure algorithm significantly outperforms the random algorithm, particularly the more $\delta$ differs from $a$. When $\delta$ approaches $a$ however, the algorithms perform about equally well. This is because when $\delta = a$ the experts become essentially indistinguishable, so past failures do not grant any information about a task's real type and the random algorithm becomes just as effective. Overall, it is clear that an algorithm that takes into account past failures performs better than one that decides randomly.
 
 \subsection*{Grid Resolution Sensitivity}
-This is the 4e extra experiment
+
+We wanted to see how much the grid resolution $\varepsilon$ actually matters for the Backpressure algorithm. We tested six values ($\varepsilon = 1/5, 1/10, 1/20, 1/40, 1/80, 1/160$) at two settings: heavy load ($\lambda = 0.85$, $\delta = 0.1$) and moderate load ($\lambda = 0.79$, $\delta = 0.3$). The results are shown in Figure 3.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{epsilon_analysis.png}
+    \caption{Mean sojourn time vs grid resolution $\varepsilon$. Red dashed lines show the Random baseline.}
+\end{figure*}
+
+Under heavy load, Backpressure cuts sojourn time by about 40\% compared to Random at every resolution we tested. The means only range from 9.88 ($\varepsilon = 1/20$) to 10.40 ($\varepsilon = 1/160$), which is basically flat. Under moderate load the improvement is smaller (around 4\%) and just as flat. Even the coarsest grid ($\varepsilon = 1/5$, only 25 cells) gets nearly the same benefit as the finest ($\varepsilon = 1/160$, 25{,}600 cells).
+
+The reason is that the belief space is naturally sparse. After a few failures, a task's mixed-type shoots toward extreme values like $(0, 1)$ or $(1, 0)$, so tasks cluster in just a handful of cells regardless of grid resolution. Finer grids just create more empty cells that add no useful information. What matters is having a belief-based signal at all, not how precisely you slice up the belief space.
 
 \section*{Conclusion}
 
-In this report, we studied an expert system with uncertain task types and compared two different ways to assign tasks: a random algorithm and the backpressure algorithm. Using a discrete-event simulation, we evaluated both algorithms under different combinations of parameters in a system with two asymmetric experts and two task types.
+We compared a Random and Backpressure matching algorithm in an expert system with uncertain task types using discrete-event simulation across 30 parameter combinations. The Backpressure algorithm consistently outperforms Random, with its advantage strongest when experts have clearly different strengths ($\delta$ far from $a$) and the system is heavily loaded. At $\lambda = 0.85$, $\delta = 0.1$, Backpressure reduces mean sojourn time by 40\%. When experts become more similar ($\delta \to a$), failures reveal less information about task types and the gap closes, confirming that the value of adaptive matching is tied to how informative past failures are.
 
-The results show that the backpressure algorithm consistently performs better than the random algorithm in terms of mean sojourn time. Its advantage is strongest when the experts have clearly different strengths, because in that case failed attempts provide useful information about a task's real type. By incorporating Bayesian belief updates and accounting for future congestion, the backpressure algorithm makes more informed decisions and improves overall system performance. In contrast, the random algorithm ignores this information and therefore becomes less efficient when experts need to be matched with tasks they are good at.
-
-We also observed that the performance gap between the two algorithms decreases as $\delta$ approaches $a$. In that case, the experts become more similar, and failures reveal less information about task types. As a result, the benefit of assigning tasks based on current type belief becomes smaller, and the random algorithm performs nearly as well as the backpressure algorithm. This confirms that the value of adaptive matching is closely tied to how informative past failures are.
-
-\textbf{(write something about the grid resolution sensitivity experiment)}
-
-Overall, the study confirms that exploiting uncertainty information through Bayesian updates and assignments based on congestion can substantially improve performance in expert systems. The backpressure approach is therefore a strong alternative to simple random matching when task types are hidden and expert skills are heterogeneous.
+Our grid resolution experiment shows that Backpressure does not need a fine grid to work well --- even a $5 \times 5$ partition gets almost the same performance as a $160 \times 160$ one, meaning practical implementations do not need to worry about tuning $\varepsilon$. The backpressure approach is a strong alternative to random matching when task types are hidden and expert skills are heterogeneous.
 
 \begin{thebibliography}{9}
 \bibitem{Harrison}
@@ -179,63 +212,80 @@ E.~E.~Ogheneovo and P.~A.~Nlerum,
 vol.~9, no.~3, pp.~53--59, 2020.
 
 \bibitem{Shah}
-V.~Shah, et al.,
+V.~Shah, L.~Gulikers, L.~Massoulié, and M.~Vojnović,
 ``Adaptive Matching for Expert Systems with Uncertain Task Types,''
 \textit{Operations Research},
 vol.~68, no.~5, pp.~1403--1424, 2020.
 
+\bibitem{Tassiulas}
+L.~Tassiulas and A.~Ephremides,
+``Stability Properties of Constrained Queueing Systems and Scheduling Policies for Maximum Throughput in Multihop Radio Networks,''
+\textit{IEEE Trans.\ Automatic Control},
+vol.~37, no.~12, pp.~1936--1948, 1992.
+
+\bibitem{Law}
+A.~M.~Law,
+\textit{Simulation Modeling and Analysis}, 5th ed.,
+McGraw-Hill, 2015.
 
 \end{thebibliography}
 
 \appendix
+
+\section*{Pseudocode}
+
+\begin{algorithm}[H]
+\caption{Discrete-Event Simulation Loop}
+\begin{algorithmic}[1]
+\STATE Schedule first \textsc{Arrival} at $t \sim \text{Exp}(\lambda)$
+\WHILE{FES is not empty}
+    \STATE $e \leftarrow$ pop next event from FES
+    \IF{$e.\text{time} \geq T$}
+        \STATE \textbf{break}
+    \ENDIF
+    \IF{$e$ is \textsc{Arrival}}
+        \STATE Create task: true type $\sim \text{Uniform}\{c_1, c_2\}$, $z = (0.5, 0.5)$
+        \STATE Add task to pool
+        \STATE \textsc{MatchingAttempt}()
+        \STATE Schedule next \textsc{Arrival} at $e.\text{time} + \text{Exp}(\lambda)$
+    \ELSIF{$e$ is \textsc{Completion}}
+        \STATE $s \leftarrow e.\text{expert}$, $\tau \leftarrow e.\text{task}$
+        \IF{$\text{Uniform}(0,1) < p_{s, \tau.\text{type}}$}
+            \STATE Record sojourn: $e.\text{time} - \tau.\text{arrival}$
+        \ELSE
+            \STATE $\tau.z \leftarrow \varphi_s(\tau.z)$
+            \STATE Return $\tau$ to pool
+        \ENDIF
+        \STATE Free expert $s$
+        \STATE \textsc{MatchingAttempt}()
+    \ENDIF
+\ENDWHILE
+\end{algorithmic}
+\end{algorithm}
+
+\section*{Backpressure Algorithm — Full Definition}
+
+For a parameter $\epsilon>0$ and indices $k,l=0,1,\dots,\lceil\frac{1}{\epsilon}-1\rceil$, define the cells
+$$A_{k,l}=[\epsilon k,\epsilon(k+1))\times[\epsilon l,\epsilon(l+1))$$
+which partition the half-open square $[0,1)^2$. Let $Z$ denote the set of all possible mixed-types. For each $z\in Z$ and time $t\geq 0$, let $N_z(t)$ be the number of tasks with mixed-type $z$. For each cell $A_{k,l}$, define $N_{k,l}(t)=\sum_{z\in A_{k,l}} N_z(t)$.
+
+For an expert $s$ and a task with mixed-type $z$, the backpressure value is
+$$w_{s,z}(t)=N_{k_1,l_1}(t)-\psi_s(z)\,N_{k_2,l_2}(t)$$
+where $(k_1,l_1)$ is such that $z\in A_{k_1,l_1}$ and $(k_2,l_2)$ is such that $\varphi_s(z)\in A_{k_2,l_2}$. At each matching step, one idle expert $s$ is chosen uniformly at random and assigned the task achieving $\arg\max_{z\in Z:\,N_z(t)>0} w_{s,z}(t)$, with ties broken uniformly at random.
+
 \section*{Acknowledgements}
-\subsection*{Personal Contributions}
+
+We used Claude AI as an aid to develop the test suites for the system as well as understanding where failures occurred in our code in order to fix them.
+
+\section*{Personal Contributions}
 
 \subsection*{Jose Maria Ramos Gil Dias Batista}
-
-
+Designed and built the core simulation engine, including the discrete-event loop, Future Event Set, event handling, arrival and completion logic, matching attempt scheduling, and the simulation-to-experiment pipeline.
 
 \subsection*{Luis Rodriguez Pacheco}
-
-
+Implemented the experiment framework, experiment configuration, system model, task, expert, expert pool, matching policy, random policy, backpressure policy, cell partition, system monitor, and event classes. Set up the adaptive replication strategy with confidence intervals, Welch's method warmup analysis, and simulation length convergence study. Designed and ran the epsilon sensitivity experiment. Wrote unit tests, README, and class diagram. Debugged the codebase and wrote parts of the report.
 
 \subsection*{Jingxuan Zhang}
-
 Wrote code about running the simulation with given parameters. Wrote the literature overview, model, results and conclusion sections of the report.
-
-% We will be testing our model with various parameters to compare the performances 
-% of the random algorithm and the backpressure algorithm. We first tested our model 
-% with the parameters $a = 1/2$, $\lambda = 0.85$ and $\delta = 0.1$ to find a good 
-% warm up period and simulation time. When the simulation begins, the task list is 
-% empty. This means that the first few tasks do not need to wait long before they are 
-% assigned to an expert, giving them a lower Sojourn time on average. This means that 
-% we must only record the Sojourn times tasks experience starting from a certain time, 
-% once the model stabilizes. We choose $\lambda = 0.85$ for this because it is the 
-% largest $\lambda$ we will be testing with, thus it is the most loaded system and 
-% will take the longest to stabilize.
-%
-% After a number of tests we concluded that $t = \dots$ is a good warm up period after 
-% which the system remains stable. We have chosen $t = \dots$ as our simulation time 
-% because it is large enough to give us a reasonable sample size, yet small enough 
-% that we can run it on our computers.
-%
-% Once we chose our warm up time and simulation length we began testing both our random 
-% algorithm and backpressure algorithm. We chose to test both the algorithm with the 
-% parameters $\lambda = 0.75, 0.77, \dots, 0.83, 0.85$ and $\delta = 0.1, 0.2, \dots, 0.5$. 
-% We chose $a = 1/2$ and for the backpressure algorithm we chose $\epsilon = 1/40$. As 
-% mentioned, each simulation was run up until $t = \dots$, but Sojourn times are only 
-% collected starting from $t = \dots$. Eventually, once the simulation ends, we take 
-% the mean of all collected Sojourn times as the mean Sojourn time over the whole 
-% simulation. For each combination of parameters, we run the simulation a number times. 
-% Then, we take the average of the mean Sojourn times of all ran simulations and compute 
-% a $95\%$ confidence interval with these means. Since we want to achieve $\dots$ 
-% significant digits of precision, we keep running simulations until we have collected 
-% enough data to achieve $\dots$ significant digits of precision.
-%
-% We implemented this experiment in Python with a continuous time simulation. We use an 
-% exponential distribution to advance time with the rate of tasks arriving and experts 
-% completing processing their tasks. Each time an event is generated, the simulation 
-% generates a new random task or lets an expert finish their task based on the event, 
-% and the chosen matching algorithm assigns a task to an available expert.
 
 \end{document}
