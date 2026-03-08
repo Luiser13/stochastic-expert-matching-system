@@ -1,4 +1,3 @@
-from system_model import SystemModel
 
 class Task:
     def __init__(self, true_type: int, arrival_time: float):

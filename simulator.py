@@ -1,4 +1,3 @@
-import numpy as np
 from task import Task
 from event import Event
 from fes import FES

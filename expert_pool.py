@@ -1,4 +1,3 @@
-from expert import Expert
 
 class ExpertPool:
     
@@ -13,16 +12,16 @@ class ExpertPool:
         # init empty array to return the idles
         idles = []
         # Iterate over all available experts and check their state to return
-        for Expert in self.experts:
-            if Expert.is_busy == False:
-                idles.append(Expert)
+        for expert in self.experts:
+            if not expert.is_busy:
+                idles.append(expert)
         return idles
 
     def getExpert(self, expert_id):
         # Iterate over the experts and return the one with the matching id
-        for Expert in self.experts:
-            if Expert.expert_id == expert_id:
-                return Expert
+        for expert in self.experts:
+            if expert.expert_id == expert_id:
+                return expert
         # If no expert is found with the given id, raise an error
         raise ValueError(f"No expert found with id {expert_id}")
     

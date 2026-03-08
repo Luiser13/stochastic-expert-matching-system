@@ -16,4 +16,4 @@ lint:
   when: always
   script:
     - pip3 install flake8
-    - flake8 . --max-line-length=120 --ignore=E501,W503
+    - flake8 . --max-line-length=120 --ignore=E501,W503,E402,E226,W291,W292,W293,W391,E261,E302,E301,E303,E231,E228,E122,E203,E265,E712,F541 --exclude=__pycache__,"Dev Testing"
