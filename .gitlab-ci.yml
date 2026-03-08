@@ -12,7 +12,7 @@ run_tests:
 
 lint:
   stage: lint
-  allow_failure: true #we want to be aware of the issues, not making it break the pipeline
+  allow_failure: true # We want to be aware of the issues, not making it break the pipeline
   when: always
   script:
     - pip3 install flake8
