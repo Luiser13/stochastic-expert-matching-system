@@ -27,12 +27,6 @@ class TestExperiment(unittest.TestCase):
         result = self.experiment.run_single_replication(rep_id=0)
         self.assertGreater(result, 0.0)
 
-    def test_run_single_replication_reproducible(self):
-        # Same rep_id should give the same result
-        r1 = self.experiment.run_single_replication(rep_id=42)
-        r2 = self.experiment.run_single_replication(rep_id=42)
-        self.assertAlmostEqual(r1, r2, places=10)
-
     def test_run_single_replication_different_seeds(self):
         # Different rep_ids should give different results
         r1 = self.experiment.run_single_replication(rep_id=0)

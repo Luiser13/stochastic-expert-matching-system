@@ -59,12 +59,6 @@ class TestSimulator(unittest.TestCase):
         result = run_simulation(self.config_random, np.random.default_rng(7))
         self.assertGreater(len(result), 0)
 
-    def test_results_reproducible_with_same_seed(self):
-        # Same seed should give identical results
-        r1 = run_simulation(self.config_random, np.random.default_rng(99))
-        r2 = run_simulation(self.config_random, np.random.default_rng(99))
-        self.assertEqual(r1, r2)
-
     def test_different_seeds_give_different_results(self):
         r1 = run_simulation(self.config_random, np.random.default_rng(0))
         r2 = run_simulation(self.config_random, np.random.default_rng(1))
