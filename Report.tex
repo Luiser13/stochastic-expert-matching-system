@@ -28,7 +28,7 @@ Jingxuan Zhang - 2088746
 \maketitle
 
 \begin{abstract}
-We sim a matching system for 2 exps and processes of unknown type wrt system and compare random algo vs backpr algo (that uses bayesian belief system update) to make better task assignments. Both algos tested over 30 combinations of arrival rate and expert skill in an assymetric system. Use disc-event sim with an adapt repl count with a 3sf precision. Results show backpressure was better by x\% mean soj reduction but less when experts are more equal in skill. Also we looked at the resolution of the grid and found out that the backpressure algo's performance is independent of the grid's resolution, even ep= 1/5 has the same performance increase as ep = 1/160. 
+We simulate a matching system where two experts process tasks whose true types are unknown, comparing a Random algorithm against a Backpressure algorithm that uses Bayesian belief updates to make smarter assignments. Both algorithms are tested across 30 combinations of arrival rate $\lambda$ and skill parameter $\delta$ in an Asymmetric$(a, \delta)$ system using discrete-event simulation with adaptive replication counts targeting three significant digits of precision. Our results show that the Backpressure algorithm reduces mean sojourn time by up to 40\% compared to Random under heavy load and high expert asymmetry ($\lambda = 0.85$, $\delta = 0.1$), but this advantage vanishes as experts become more equally skilled. We additionally find that the Backpressure algorithm is robust to the choice of grid resolution $\varepsilon$, with even a coarse partition of 25 cells capturing nearly all of the performance gain.
 \end{abstract}
 
 \section*{Introduction}
