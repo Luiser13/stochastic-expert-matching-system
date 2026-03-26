@@ -195,13 +195,5 @@ python -m unittest discover -s tests -v
 
 Tests run automatically on every push via GitLab CI/CD. The pipeline also runs `flake8` for code style checks.
 
-## Authors
-Jose Maria Ramos Gil Dias Batista  
-Luis Rodriguez Pacheco  
-Jingxuan Zhang
-
-## Project Status
-This repository is maintained by the authors listed above from 04/02/2026 – 09/03/2026
-
 ## License
 MIT License - see [LICENSE](LICENSE) for details.
